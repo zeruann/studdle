@@ -1,0 +1,957 @@
+[
+  {
+    "id": "ipt2-rest-1",
+    "topic": "RESTful API Design Principles",
+    "question": "Who introduced the REST architectural style, and where?",
+    "choices": [
+      "Roy Fielding, in his doctoral dissertation (2000)",
+      "Douglas Crockford, in a JSON specification",
+      "Tim Berners-Lee, in an HTML standard",
+      "The World Wide Web Consortium, in a SOAP standard"
+    ],
+    "answer": "Roy Fielding, in his doctoral dissertation (2000)",
+    "explanation": "REST (Representational State Transfer) was introduced by Roy Fielding and provides guidelines for building scalable, stateless services over HTTP."
+  },
+  {
+    "id": "ipt2-rest-2",
+    "topic": "RESTful API Design Principles",
+    "question": "In REST, what is 'everything' considered, and identified by a URI?",
+    "choices": [
+      "A resource",
+      "A method",
+      "A header",
+      "A session"
+    ],
+    "answer": "A resource",
+    "explanation": "Resources can be any object, data, or service \u2014 such as a user, file, or database entry."
+  },
+  {
+    "id": "ipt2-rest-3",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST concept refers to a resource being accessed in forms such as JSON, XML, or HTML depending on the client's needs?",
+    "choices": [
+      "Representation",
+      "Statelessness",
+      "Uniform Interface",
+      "Client-Server Architecture"
+    ],
+    "answer": "Representation",
+    "explanation": "A resource can have multiple representations, each a different way of expressing the same underlying resource."
+  },
+  {
+    "id": "ipt2-rest-4",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST concept means each request from a client must contain all the information the server needs, since the server stores no session state between requests?",
+    "choices": [
+      "Statelessness",
+      "Representation",
+      "Client-Server Architecture",
+      "Uniform Interface"
+    ],
+    "answer": "Statelessness",
+    "explanation": "RESTful services are stateless: the server does not remember previous requests, so every request must be self-contained."
+  },
+  {
+    "id": "ipt2-rest-5",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST concept strictly separates the client (responsible for the user interface) from the server (responsible for data storage and processing)?",
+    "choices": [
+      "Client-Server Architecture",
+      "Statelessness",
+      "Representation",
+      "Uniform Interface"
+    ],
+    "answer": "Client-Server Architecture",
+    "explanation": "This separation lets the client and server evolve independently, as long as the interface between them stays the same."
+  },
+  {
+    "id": "ipt2-rest-6",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST concept means interacting with resources through a consistent approach, typically the standard HTTP methods GET, POST, PUT, and DELETE?",
+    "choices": [
+      "Uniform Interface",
+      "Statelessness",
+      "Representation",
+      "Client-Server Architecture"
+    ],
+    "answer": "Uniform Interface",
+    "explanation": "Once a developer is familiar with one RESTful API's uniform interface, they should be able to apply that same approach to others."
+  },
+  {
+    "id": "ipt2-rest-7",
+    "topic": "RESTful API Design Principles",
+    "question": "Refer to the exhibit. What does the 'links' array in this response let the client do?",
+    "choices": [
+      "Follow the href (10/employees) to access related employee resources, without constructing that URL itself",
+      "Automatically delete the department record",
+      "Replace the department's managerId with a new value",
+      "Cache the response indefinitely without any further requests"
+    ],
+    "answer": "Follow the href (10/employees) to access related employee resources, without constructing that URL itself",
+    "explanation": "This is the HATEOAS pattern: the server's response includes hypermedia links to related resources, like the department's employees."
+  },
+  {
+    "id": "ipt2-rest-8",
+    "topic": "RESTful API Design Principles",
+    "question": "Refer to the exhibit. According to the lesson, what benefit does this HATEOAS-style approach provide?",
+    "exhibit": "GET http://api.domain.com/management/departments/10\n\n{\n  \"departmentId\": 10,\n  \"departmentName\": \"Administration\",\n  \"locationId\": 1700,\n  \"managerId\": 200,\n  \"links\": [\n    { \"href\": \"10/employees\", \"rel\": \"employees\", \"type\": \"GET\" }\n  ]\n}",
+    "choices": [
+      "The application's state is guided by the hypermedia links the server provides, rather than the client controlling the state",
+      "It removes the need for a URI entirely",
+      "It forces every response to use XML instead of JSON",
+      "It eliminates the need for any HTTP methods other than GET"
+    ],
+    "answer": "The application's state is guided by the hypermedia links the server provides, rather than the client controlling the state",
+    "explanation": "Rather than the client hardcoding or guessing related URLs, the server leads the client to relevant resources through links in the response."
+  },
+  {
+    "id": "ipt2-rest-9",
+    "topic": "RESTful API Design Principles",
+    "question": "According to the lesson, what should a resource include, when appropriate, to provide a method for retrieving related or additional data?",
+    "choices": [
+      "Links (HATEOAS) to other relevant URIs",
+      "A SOAP envelope",
+      "A query parameter for every possible filter",
+      "An embedded copy of every related resource"
+    ],
+    "answer": "Links (HATEOAS) to other relevant URIs",
+    "explanation": "This is part of the Uniform Interface constraint: resources should include links to other relevant URIs, similar to how a webpage links to related pages."
+  },
+  {
+    "id": "ipt2-rest-10",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST constraint says the client only needs to know a resource's URI, letting client and server evolve independently as long as the interface stays unchanged?",
+    "choices": [
+      "Client-Server",
+      "Stateless",
+      "Cacheable",
+      "Layered System"
+    ],
+    "answer": "Client-Server",
+    "explanation": "This separation is now standard practice: clients and servers can be replaced or developed independently if their shared interface doesn't change."
+  },
+  {
+    "id": "ipt2-rest-11",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST constraint, inspired by HTTP, requires the server to treat every request as new, storing no session or history about the client?",
+    "choices": [
+      "Stateless",
+      "Client-Server",
+      "Cacheable",
+      "Code on Demand"
+    ],
+    "answer": "Stateless",
+    "explanation": "If a client needs to maintain something like a login session, every request must include all necessary information, including authentication details \u2014 the server itself stores nothing between requests."
+  },
+  {
+    "id": "ipt2-rest-12",
+    "topic": "RESTful API Design Principles",
+    "question": "Under the Stateless constraint, if a client application needs to maintain a user's login session, what must each request include?",
+    "choices": [
+      "All necessary information, including authentication and authorization details",
+      "Only the username, with the password stored server-side",
+      "Nothing extra, since the server remembers the previous request",
+      "A cached copy of the last response"
+    ],
+    "answer": "All necessary information, including authentication and authorization details",
+    "explanation": "Because the server stores no session state, the client is responsible for managing and sending whatever context the server needs on every single request."
+  },
+  {
+    "id": "ipt2-rest-13",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST constraint requires resources to explicitly declare themselves as such, and reduces client-server interactions to improve performance and scalability?",
+    "choices": [
+      "Cacheable",
+      "Stateless",
+      "Layered System",
+      "Code on Demand"
+    ],
+    "answer": "Cacheable",
+    "explanation": "Caching can happen on either the client or server side, and effective caching can reduce or eliminate repeated client-server interactions."
+  },
+  {
+    "id": "ipt2-rest-14",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST constraint allows an API to be deployed across multiple servers (e.g., one for the API, one for data, one for authentication) without the client being able to tell the difference?",
+    "choices": [
+      "Layered System",
+      "Cacheable",
+      "Stateless",
+      "Uniform Interface"
+    ],
+    "answer": "Layered System",
+    "explanation": "A client typically cannot distinguish whether it's connected directly to the end server or through an intermediary layer along the way."
+  },
+  {
+    "id": "ipt2-rest-15",
+    "topic": "RESTful API Design Principles",
+    "question": "Which REST constraint is optional, and allows a server to return executable code \u2014 for example, to render a UI widget \u2014 instead of only static representations?",
+    "choices": [
+      "Code on Demand",
+      "Layered System",
+      "Cacheable",
+      "Client-Server"
+    ],
+    "answer": "Code on Demand",
+    "explanation": "Usually APIs send static XML or JSON representations; Code on Demand is the one constraint the lesson marks as optional."
+  },
+  {
+    "id": "ipt2-rest-16",
+    "topic": "RESTful API Design Principles",
+    "question": "According to the lesson, what happens if an API deviates from one or two of the REST constraints?",
+    "choices": [
+      "It doesn't necessarily disqualify the API from being RESTful, though it may not be 'fully RESTful'",
+      "The API automatically becomes a SOAP API instead",
+      "The API will no longer function over HTTP",
+      "It must switch to using RPC instead"
+    ],
+    "answer": "It doesn't necessarily disqualify the API from being RESTful, though it may not be 'fully RESTful'",
+    "explanation": "The lesson treats the constraints as strong recommendations rather than an all-or-nothing requirement."
+  },
+  {
+    "id": "ipt2-rest-17",
+    "topic": "RESTful API Design Principles",
+    "question": "Which of the following endpoint names follows the lesson's best practice of using nouns rather than verbs for resources?",
+    "choices": [
+      "/orders",
+      "/getOrders",
+      "/createOrder",
+      "/fetchAllOrders"
+    ],
+    "answer": "/orders",
+    "explanation": "The lesson recommends using nouns to represent resources (like /users, /orders, /products) and avoiding verbs in endpoint names."
+  },
+  {
+    "id": "ipt2-rest-18",
+    "topic": "RESTful API Design Principles",
+    "question": "Which separator does the lesson recommend using in URLs, instead of underscores?",
+    "choices": [
+      "Hyphens (-)",
+      "Dots (.)",
+      "Slashes (/) between every word",
+      "Spaces"
+    ],
+    "answer": "Hyphens (-)",
+    "explanation": "The lesson lists this under naming conventions: follow conventions like using hyphens instead of underscores in URLs."
+  },
+  {
+    "id": "ipt2-rest-19",
+    "topic": "RESTful API Design Principles",
+    "question": "Which HTTP method is suitable for creating a resource specifically when the server generates a unique identifier for it?",
+    "choices": [
+      "POST",
+      "PUT",
+      "PATCH",
+      "GET"
+    ],
+    "answer": "POST",
+    "explanation": "POST is used for creating resources where the server assigns the ID. PUT is generally for creating or replacing a resource at a client-specified location."
+  },
+  {
+    "id": "ipt2-rest-20",
+    "topic": "RESTful API Design Principles",
+    "question": "Which HTTP method is meant for making a partial update to an existing resource?",
+    "choices": [
+      "PATCH",
+      "PUT",
+      "POST",
+      "DELETE"
+    ],
+    "answer": "PATCH",
+    "explanation": "PATCH applies partial updates, while PUT is generally used for creating or fully replacing a resource."
+  },
+  {
+    "id": "ipt2-rest-21",
+    "topic": "RESTful API Design Principles",
+    "question": "Refer to the exhibit. Which line handles updating an existing book given its ID?",
+    "exhibit": "app.get('/api/books', (req, res) => { /* Retrieve and return a list of books */ });\napp.post('/api/books', (req, res) => { /* Create a new book */ });\napp.put('/api/books/:id', (req, res) => { /* Update the book with the specified ID */ });\napp.delete('/api/books/:id', (req, res) => { /* Delete the book with the specified ID */ });",
+    "choices": [
+      "app.put('/api/books/:id', ...)",
+      "app.get('/api/books', ...)",
+      "app.post('/api/books', ...)",
+      "app.delete('/api/books/:id', ...)"
+    ],
+    "answer": "app.put('/api/books/:id', ...)",
+    "explanation": "PUT at the /api/books/:id endpoint is used to update the book with the specified ID, matching the lesson's example."
+  },
+  {
+    "id": "ipt2-rest-22",
+    "topic": "RESTful API Design Principles",
+    "question": "Refer to the exhibit. Which single endpoint, /api/books, handles both retrieving a list of books and creating a new one \u2014 and how are those two actions told apart?",
+    "exhibit": "app.get('/api/books', (req, res) => { /* Retrieve and return a list of books */ });\napp.post('/api/books', (req, res) => { /* Create a new book */ });\napp.put('/api/books/:id', (req, res) => { /* Update the book with the specified ID */ });\napp.delete('/api/books/:id', (req, res) => { /* Delete the book with the specified ID */ });",
+    "choices": [
+      "By using different HTTP methods on the same endpoint: GET to list, POST to create",
+      "By appending ?action=create to the URL",
+      "By using two completely different endpoint names",
+      "By requiring the client to specify the method in the request body"
+    ],
+    "answer": "By using different HTTP methods on the same endpoint: GET to list, POST to create",
+    "explanation": "RESTful design distinguishes actions on the same resource endpoint using the HTTP method, not by changing the URL itself."
+  },
+  {
+    "id": "ipt2-rest-23",
+    "topic": "RESTful API Design Principles",
+    "question": "Which two status code ranges does the lesson recommend using in API responses? (Choose two.)",
+    "choices": [
+      "200 for all successful requests",
+      "400 for client-based errors",
+      "500 for all requests regardless of outcome",
+      "100 for every response, successful or not"
+    ],
+    "answers": [
+      "200 for all successful requests",
+      "400 for client-based errors"
+    ],
+    "answer": "200 for all successful requests",
+    "explanation": "The lesson recommends 200 for success, 400 for client-based errors, and 500 for server-side errors \u2014 not using 500 or 100 universally for every response."
+  },
+  {
+    "id": "ipt2-rest-24",
+    "topic": "RESTful API Design Principles",
+    "question": "According to the lesson, what should an API do when it encounters a network timeout?",
+    "choices": [
+      "Set reasonable timeout limits and give the client useful feedback, including the cause of the timeout",
+      "Silently retry forever without informing the client",
+      "Immediately shut down the entire API",
+      "Ignore the timeout and return a 200 status anyway"
+    ],
+    "answer": "Set reasonable timeout limits and give the client useful feedback, including the cause of the timeout",
+    "explanation": "Handling timeouts well is part of managing API requests and responses effectively, alongside monitoring usage to catch common errors and downtime."
+  },
+  {
+    "id": "ipt2-rest-25",
+    "topic": "RESTful API Design Principles",
+    "question": "Which mechanisms does the lesson mention as being implementable through appropriate request headers, to pass authentication information from client to server?",
+    "choices": [
+      "API keys, JWT (JSON Web Tokens), OAuth, or other custom schemes",
+      "Only cookies, with no other option",
+      "Only Basic Auth with a plaintext password",
+      "URL query strings exclusively"
+    ],
+    "answer": "API keys, JWT (JSON Web Tokens), OAuth, or other custom schemes",
+    "explanation": "Request headers provide the channel for passing authentication information, supporting several different authentication mechanisms."
+  },
+  {
+    "id": "ipt2-rest-26",
+    "topic": "RESTful API Design Principles",
+    "question": "Which kind of parameter is used to identify or retrieve a specific resource, such as the {id} in /api/books/{id}?",
+    "choices": [
+      "Path parameter",
+      "Query parameter",
+      "Header parameter",
+      "Body parameter"
+    ],
+    "answer": "Path parameter",
+    "explanation": "Path parameters identify a specific resource, while query parameters (like ?category=fiction) are better suited to filtering, sorting, and pagination."
+  },
+  {
+    "id": "ipt2-rest-27",
+    "topic": "RESTful API Design Principles",
+    "question": "Which kind of parameter is more suitable for filtering, sorting, or pagination, such as category=fiction in /api/books?category=fiction?",
+    "choices": [
+      "Query parameter",
+      "Path parameter",
+      "Header parameter",
+      "Fragment identifier"
+    ],
+    "answer": "Query parameter",
+    "explanation": "Query parameters are appended after a '?' and are well suited to optional filters like category, rather than identifying one specific resource."
+  },
+  {
+    "id": "ipt2-rest-28",
+    "topic": "RESTful API Design Principles",
+    "question": "What does the lesson recommend wrapping your code in, to help return informative and actionable error messages?",
+    "choices": [
+      "Try-Catch blocks",
+      "A single giant if-else chain with no structure",
+      "An infinite loop that retries until it succeeds",
+      "A SOAP envelope"
+    ],
+    "answer": "Try-Catch blocks",
+    "explanation": "Wrapping code in Try-Catch blocks lets the API return appropriate HTTP status codes, error payloads, and messages that can be shown directly to users."
+  },
+  {
+    "id": "ipt2-rest-29",
+    "topic": "RESTful API Design Principles",
+    "question": "Which widely adopted specification, formerly known as Swagger, is mentioned for documenting REST APIs?",
+    "choices": [
+      "OpenAPI",
+      "HATEOAS",
+      "JSON Schema",
+      "SOAP WSDL"
+    ],
+    "answer": "OpenAPI",
+    "explanation": "OpenAPI (formerly Swagger) documents available endpoints, request/response formats, and authentication patterns for a REST API."
+  },
+  {
+    "id": "ipt2-rest-30",
+    "topic": "RESTful API Design Principles",
+    "question": "Why does the lesson recommend versioning your REST APIs?",
+    "choices": [
+      "To manage changes and updates while maintaining compatibility with other versions for existing clients",
+      "To make the API slower and more secure",
+      "Because REST APIs cannot be documented otherwise",
+      "To avoid ever having to fix bugs"
+    ],
+    "answer": "To manage changes and updates while maintaining compatibility with other versions for existing clients",
+    "explanation": "API versioning lets you evolve an API over time without immediately breaking clients still relying on an older version."
+  },
+  {
+    "id": "ipt2-rest-31",
+    "topic": "RESTful API Design Principles",
+    "question": "Which HTTP method is typically used to read a resource without changing server-side state?",
+    "choices": [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE"
+    ],
+    "answer": "GET",
+    "explanation": "GET is the standard read-only HTTP method in REST and is intended to retrieve data without affecting the resource itself."
+  },
+  {
+    "id": "ipt2-rest-32",
+    "topic": "RESTful API Design Principles",
+    "question": "Which HTTP method is commonly used to create a new resource in a REST API?",
+    "choices": [
+      "POST",
+      "GET",
+      "HEAD",
+      "TRACE"
+    ],
+    "answer": "POST",
+    "explanation": "POST is usually used to create a new resource or submit data for processing, and many APIs return 201 Created afterward."
+  },
+  {
+    "id": "ipt2-rest-33",
+    "topic": "RESTful API Design Principles",
+    "question": "What does the 401 Unauthorized response usually indicate?",
+    "choices": [
+      "The client is not authenticated or has invalid credentials",
+      "The resource was deleted successfully",
+      "The request was malformed and could not be parsed",
+      "The server is temporarily unavailable"
+    ],
+    "answer": "The client is not authenticated or has invalid credentials",
+    "explanation": "401 signals that the request lacks valid authentication or the provided credentials are not accepted by the server."
+  },
+  {
+    "id": "ipt2-rest-34",
+    "topic": "RESTful API Design Principles",
+    "question": "Which HTTP status code is most appropriate when a client requests a resource that does not exist?",
+    "choices": [
+      "404 Not Found",
+      "200 OK",
+      "202 Accepted",
+      "500 Internal Server Error"
+    ],
+    "answer": "404 Not Found",
+    "explanation": "404 is the standard response indicating the requested resource could not be found on the server."
+  },
+  {
+    "id": "ipt2-rest-35",
+    "topic": "RESTful API Design Principles",
+    "question": "Why is input validation important in a REST API?",
+    "choices": [
+      "It helps reject bad or malicious requests before processing them",
+      "It makes every response return XML only",
+      "It disables authentication",
+      "It removes the need for HTTP methods"
+    ],
+    "answer": "It helps reject bad or malicious requests before processing them",
+    "explanation": "Validation prevents malformed data, improves security, and ensures the API behaves predictably for clients and business logic."
+  },
+  {
+    "id": "ipt2-rest-36",
+    "topic": "RESTful API Design Principles",
+    "question": "Why do RESTful API designers often version endpoints such as /v1/users and /v2/users?",
+    "choices": [
+      "To support compatible evolution while avoiding breaking existing clients",
+      "To make every request slower by design",
+      "To require all clients to use the same database",
+      "To replace URL naming conventions entirely"
+    ],
+    "answer": "To support compatible evolution while avoiding breaking existing clients",
+    "explanation": "API versioning lets developers introduce changes over time while maintaining stability for older clients that still depend on the previous contract."
+  },
+  {
+    "id": "ipt2-rest-37",
+    "topic": "RESTful API Design Principles",
+    "question": "A developer is designing an endpoint to retrieve all orders. Which endpoint name follows RESTful best practices?",
+    "choices": [
+      "/getAllOrders",
+      "/orders",
+      "/fetch_orders",
+      "/retrieveOrdersList"
+    ],
+    "answer": "/orders",
+    "explanation": "Best practice is to use nouns to represent resources (e.g., /orders) and avoid verbs such as get, fetch, or retrieve in the endpoint name. The HTTP method (GET) already expresses the action."
+  },
+  {
+    "id": "ipt2-rest-38",
+    "topic": "RESTful API Design Principles",
+    "question": "Which of the following URLs does NOT follow the lesson's naming conventions?",
+    "choices": [
+      "/api/order-items",
+      "/api/products",
+      "/api/users",
+      "/api/user_profiles"
+    ],
+    "answer": "/api/user_profiles",
+    "explanation": "The lesson recommends hyphens (-) instead of underscores (_) in URLs, so /api/user-profiles would be the correct form."
+  },
+  {
+    "id": "ipt2-rest-39",
+    "topic": "RESTful API Design Principles",
+    "question": "Which one is an example of a well-designed RESTful resource URI?",
+    "choices": [
+      "/api/getBook?id=5",
+      "/api/books/5",
+      "/api/createBook/5",
+      "/api/book_delete/5"
+    ],
+    "answer": "/api/books/5",
+    "explanation": "A RESTful URI uses a noun for the resource (books) and a path parameter to identify a specific item (5). Verbs and underscores should be avoided."
+  },
+  {
+    "id": "ipt2-rest-40",
+    "topic": "RESTful API Design Principles",
+    "question": "A student wants to add a new employee record and let the server generate the employee's unique ID. Which request should the client send?",
+    "choices": [
+      "GET /api/employees",
+      "DELETE /api/employees",
+      "POST /api/employees",
+      "PATCH /api/employees/1"
+    ],
+    "answer": "POST /api/employees",
+    "explanation": "POST is suitable for creating resources when the server generates the unique identifier."
+  },
+  {
+    "id": "ipt2-rest-41",
+    "topic": "RESTful API Design Principles",
+    "question": "A customer only wants to change their phone number, and every other field in their record must stay as-is. Which HTTP method best fits this partial update?",
+    "choices": [
+      "POST",
+      "PATCH",
+      "GET",
+      "DELETE"
+    ],
+    "answer": "PATCH",
+    "explanation": "PATCH requests are meant for making partial updates to a resource, while PUT is generally used to create or fully replace a resource."
+  },
+  {
+    "id": "ipt2-rest-42",
+    "topic": "RESTful API Design Principles",
+    "question": "Which request correctly removes the book whose ID is 7?",
+    "choices": [
+      "POST /api/books/7",
+      "GET /api/books/7",
+      "PUT /api/books/7",
+      "DELETE /api/books/7"
+    ],
+    "answer": "DELETE /api/books/7",
+    "explanation": "DELETE requests remove the specified resource, and the path parameter (7) identifies which book to delete."
+  },
+  {
+    "id": "ipt2-rest-43",
+    "topic": "RESTful API Design Principles",
+    "question": "Which of the following is the correct Express (Node.js) syntax for a route that retrieves a list of products?",
+    "choices": [
+      "app.post('/api/products', (req, res) => { /* return products */ });",
+      "app.get('/api/products', (req, res) => { /* return products */ });",
+      "app.delete('/api/products', (req, res) => { /* return products */ });",
+      "app.get('/api/getProducts/:id', (req, res) => { /* return products */ });"
+    ],
+    "answer": "app.get('/api/products', (req, res) => { /* return products */ });",
+    "explanation": "GET is used to retrieve resources, and the endpoint uses a noun (/api/products) with no verb and no ID because the whole list is requested."
+  },
+  {
+    "id": "ipt2-rest-44",
+    "topic": "RESTful API Design Principles",
+    "question": "Refer to the exhibit. Which method name correctly completes the blank so the route deletes a book?",
+    "exhibit": "app.____('/api/books/:id', (req, res) => {\n  // Delete the book with the specified ID\n});",
+    "choices": [
+      "get",
+      "post",
+      "delete",
+      "patch"
+    ],
+    "answer": "delete",
+    "explanation": "The comment says the route deletes a book, so app.delete(...) is used, matching DELETE /api/books/{id}."
+  },
+  {
+    "id": "ipt2-rest-45",
+    "topic": "RESTful API Design Principles",
+    "question": "In the Express route app.put('/api/books/:id', ...), what is ':id'?",
+    "choices": [
+      "A query parameter",
+      "A path parameter holding the unique book identifier",
+      "A request header",
+      "A status code"
+    ],
+    "answer": "A path parameter holding the unique book identifier",
+    "explanation": "Path parameters like :id identify a specific resource. In Express, its value can be read from req.params.id."
+  },
+  {
+    "id": "ipt2-rest-46",
+    "topic": "RESTful API Design Principles",
+    "question": "A client calls GET /api/books?category=fiction. In this request, what are 'category' and 'fiction'?",
+    "choices": [
+      "The path parameter and its resource ID",
+      "A query parameter and its value, used here for filtering",
+      "A header and its token",
+      "The HTTP method and the status code"
+    ],
+    "answer": "A query parameter and its value, used here for filtering",
+    "explanation": "Query parameters come after '?' and are suited for filtering, sorting, and pagination. Here 'category' is the parameter and 'fiction' is its value."
+  },
+  {
+    "id": "ipt2-rest-47",
+    "topic": "RESTful API Design Principles",
+    "question": "A client sends a POST request with a required field missing from the body. Which status code range should the API return?",
+    "choices": [
+      "200",
+      "400",
+      "500",
+      "100"
+    ],
+    "answer": "400",
+    "explanation": "Per the lesson, use 400 for client-based errors. A bad or incomplete request is the client's mistake, not the server's."
+  },
+  {
+    "id": "ipt2-rest-48",
+    "topic": "RESTful API Design Principles",
+    "question": "While handling a valid request, the API's database connection crashes unexpectedly. Which status code range best describes this response?",
+    "choices": [
+      "200 – success",
+      "400 – client-based error",
+      "500 – server-side error",
+      "300 – redirection"
+    ],
+    "answer": "500 – server-side error",
+    "explanation": "The request was valid, so the failure is on the server's side. The lesson says to use 500 for server-side errors."
+  },
+  {
+    "id": "ipt2-rest-49",
+    "topic": "RESTful API Design Principles",
+    "question": "A client requests GET /api/books/999, but no book with ID 999 exists. Which response is most appropriate?",
+    "choices": [
+      "200 OK with an empty body and no message",
+      "404 Not Found with an informative error message",
+      "500 Internal Server Error",
+      "201 Created"
+    ],
+    "answer": "404 Not Found with an informative error message",
+    "explanation": "404 means the requested resource could not be found. It belongs to the 4xx client-error range and should come with a clear error message."
+  },
+  {
+    "id": "ipt2-rest-50",
+    "topic": "RESTful API Design Principles",
+    "question": "A client calls a protected endpoint without sending any authentication token. Which status code is most appropriate?",
+    "choices": [
+      "401 Unauthorized",
+      "201 Created",
+      "404 Not Found",
+      "204 No Content"
+    ],
+    "answer": "401 Unauthorized",
+    "explanation": "401 indicates the request lacks valid authentication credentials."
+  },
+  {
+    "id": "ipt2-rest-51",
+    "topic": "RESTful API Design Principles",
+    "question": "Refer to the exhibit. Which best practice does this code demonstrate?",
+    "exhibit": "app.get('/api/books', async (req, res) => {\n  try {\n    const books = await Book.find();\n    res.status(200).json(books);\n  } catch (err) {\n    res.status(500).json({ message: 'Unable to retrieve books. Please try again later.' });\n  }\n});",
+    "choices": [
+      "Using Try-Catch to return an appropriate status code and a user-friendly error message",
+      "Using verbs in endpoint names",
+      "Storing session state on the server between requests",
+      "Returning executable code to the client"
+    ],
+    "answer": "Using Try-Catch to return an appropriate status code and a user-friendly error message",
+    "explanation": "The lesson recommends wrapping code in Try-Catch blocks and returning appropriate HTTP status codes, error payloads, and messages that can be displayed to users."
+  },
+  {
+    "id": "ipt2-rest-52",
+    "topic": "RESTful API Design Principles",
+    "question": "Refer to the exhibit. Which error response is more informative and actionable, as the lesson recommends?",
+    "exhibit": "Response A:\nHTTP 400\n{ \"error\": \"Error\" }\n\nResponse B:\nHTTP 400\n{ \"status\": 400, \"error\": \"Validation failed\", \"message\": \"The 'email' field is required.\" }",
+    "choices": [
+      "Response A, because it is shorter",
+      "Response B, because it explains what went wrong and what to fix",
+      "Both are equally informative",
+      "Neither, because errors should never be returned"
+    ],
+    "answer": "Response B, because it explains what went wrong and what to fix",
+    "explanation": "Informative and actionable error messages tell the client what happened and how to correct it, and can be shown directly to users."
+  },
+  {
+    "id": "ipt2-rest-53",
+    "topic": "RESTful API Design Principles",
+    "question": "A server keeps each user's login session in its own memory and expects clients to send only a session ID on later requests. Which REST constraint does this design violate?",
+    "choices": [
+      "Cacheable",
+      "Stateless",
+      "Code on Demand",
+      "Layered System"
+    ],
+    "answer": "Stateless",
+    "explanation": "REST requires the server to store no client context between requests. Each request should carry all necessary information, including authentication details."
+  },
+  {
+    "id": "ipt2-rest-54",
+    "topic": "RESTful API Design Principles",
+    "question": "A company hosts its API on Server A, its database on Server B, and its authentication on Server C. The client cannot tell which server it is really talking to. Which REST constraint does this illustrate?",
+    "choices": [
+      "Layered System",
+      "Uniform Interface",
+      "Client-Server",
+      "Stateless"
+    ],
+    "answer": "Layered System",
+    "explanation": "A layered architecture lets you deploy different responsibilities on different servers, and the client typically cannot distinguish an intermediary from the end server."
+  },
+  {
+    "id": "ipt2-rest-55",
+    "topic": "RESTful API Design Principles",
+    "question": "An API occasionally returns a small piece of JavaScript that the client uses to render a UI widget. Which REST constraint does this describe, and is it required?",
+    "choices": [
+      "Code on Demand – optional",
+      "Cacheable – required",
+      "Statelessness – required",
+      "Layered System – optional"
+    ],
+    "answer": "Code on Demand – optional",
+    "explanation": "Code on Demand lets the server return executable code instead of only static representations. It is the one constraint marked optional."
+  },
+  {
+    "id": "ipt2-rest-56",
+    "topic": "RESTful API Design Principles",
+    "question": "Which of the following is NOT a REST constraint discussed in the lesson?",
+    "choices": [
+      "Client-Server",
+      "Cacheable",
+      "Layered System",
+      "Server-side session storage"
+    ],
+    "answer": "Server-side session storage",
+    "explanation": "REST requires statelessness, so the server does not store session state. The listed constraints are Uniform Interface, Client-Server, Stateless, Cacheable, Layered System, and Code on Demand (optional)."
+  },
+  {
+    "id": "ipt2-rest-57",
+    "topic": "RESTful API Design Principles",
+    "question": "Which of the following responses is an example of the HATEOAS approach?",
+    "choices": [
+      "A response containing only a plain id and name field",
+      "A response that includes a 'links' array with href, rel, and type for related resources",
+      "A response containing a SOAP envelope",
+      "A response containing only an HTTP status code"
+    ],
+    "answer": "A response that includes a 'links' array with href, rel, and type for related resources",
+    "explanation": "HATEOAS means the server's response includes hypermedia links to related resources so the client can follow them."
+  },
+  {
+    "id": "ipt2-rest-58",
+    "topic": "RESTful API Design Principles",
+    "question": "A GET /users/5 response includes a link { \"href\": \"/users/5/orders\", \"rel\": \"orders\", \"type\": \"GET\" }. The client follows it to load the user's orders without building the URL itself. Which concept is shown?",
+    "choices": [
+      "Statelessness",
+      "Hypermedia links (HATEOAS)",
+      "Code on Demand",
+      "Client-side caching"
+    ],
+    "answer": "Hypermedia links (HATEOAS)",
+    "explanation": "The server guides the client to related resources through links in the response."
+  },
+  {
+    "id": "ipt2-rest-59",
+    "topic": "RESTful API Design Principles",
+    "question": "The same resource, /api/books/5, returns JSON for a mobile app and XML for a legacy system. Which key REST concept does this show?",
+    "choices": [
+      "Representation",
+      "Statelessness",
+      "Layered System",
+      "Rate limiting"
+    ],
+    "answer": "Representation",
+    "explanation": "A single resource can have multiple representations (JSON, XML, HTML) depending on the client's needs."
+  },
+  {
+    "id": "ipt2-rest-60",
+    "topic": "RESTful API Design Principles",
+    "question": "Which two mechanisms can be implemented through request headers to pass authentication information? (Choose two.)",
+    "choices": [
+      "JWT (JSON Web Tokens)",
+      "HATEOAS links",
+      "OAuth",
+      "OpenAPI documents"
+    ],
+    "answers": [
+      "JWT (JSON Web Tokens)",
+      "OAuth"
+    ],
+    "answer": "JWT (JSON Web Tokens)",
+    "explanation": "Request headers can carry API keys, JWT, OAuth, or other custom authentication schemes. HATEOAS and OpenAPI are unrelated to authentication."
+  },
+  {
+    "id": "ipt2-rest-61",
+    "topic": "RESTful API Design Principles",
+    "question": "A team changes the response format of its API, and existing mobile apps start to break. Which practice would have prevented this?",
+    "choices": [
+      "Versioning the API (e.g., /v1 and /v2) so older clients keep working",
+      "Removing all documentation",
+      "Switching every endpoint to use verbs",
+      "Disabling authentication"
+    ],
+    "answer": "Versioning the API (e.g., /v1 and /v2) so older clients keep working",
+    "explanation": "API versioning lets changes and updates be introduced while keeping compatibility for clients that still use older versions."
+  },
+  {
+    "id": "ipt2-rest-62",
+    "topic": "RESTful API Design Principles",
+    "question": "Which specification should a team use to document a REST API's endpoints, request/response formats, and authentication patterns?",
+    "choices": [
+      "OpenAPI (formerly Swagger)",
+      "SOAP WSDL only",
+      "HATEOAS",
+      "JSON-RPC"
+    ],
+    "answer": "OpenAPI (formerly Swagger)",
+    "explanation": "OpenAPI, formerly known as Swagger, is a widely adopted specification for documenting REST APIs."
+  },
+  {
+    "id": "ipt2-rest-63",
+    "topic": "RESTful API Design Principles",
+    "question": "Which one is an example of a query parameter used for pagination?",
+    "choices": [
+      "/api/books/{id}",
+      "/api/books?page=2&limit=10",
+      "/api/books/page/2",
+      "/api/getBooksPage2"
+    ],
+    "answer": "/api/books?page=2&limit=10",
+    "explanation": "Query parameters (after '?') are suited for filtering, sorting, and pagination."
+  },
+  {
+    "id": "ipt2-rest-64",
+    "topic": "RESTful API Design Principles",
+    "question": "Which URL best retrieves all users from the city of Manila, sorted by name?",
+    "choices": [
+      "/api/users/Manila/name",
+      "/api/users?city=Manila&sort=name",
+      "/api/getUsersByCity_Manila",
+      "/api/users/{city}/{sort}"
+    ],
+    "answer": "/api/users?city=Manila&sort=name",
+    "explanation": "Filtering and sorting are best done with query parameters, while path parameters identify a specific resource."
+  },
+  {
+    "id": "ipt2-rest-65",
+    "topic": "RESTful API Design Principles",
+    "question": "An API depends on an external service that sometimes responds very slowly. What does the lesson recommend?",
+    "choices": [
+      "Wait indefinitely until the service responds",
+      "Set reasonable timeout limits and give the client useful feedback, including the cause of the timeout",
+      "Return 200 OK even when the request fails",
+      "Shut down the API until the external service is fixed"
+    ],
+    "answer": "Set reasonable timeout limits and give the client useful feedback, including the cause of the timeout",
+    "explanation": "Handling network timeouts is part of managing requests and responses effectively."
+  },
+  {
+    "id": "ipt2-rest-66",
+    "topic": "RESTful API Design Principles",
+    "question": "Why does the lesson recommend regularly monitoring an API's usage and activities?",
+    "choices": [
+      "To identify common errors, issues, and downtimes",
+      "To remove the need for status codes",
+      "To force clients to use XML",
+      "To avoid versioning the API"
+    ],
+    "answer": "To identify common errors, issues, and downtimes",
+    "explanation": "Monitoring usage and activity helps developers spot recurring errors and any downtime associated with the API."
+  },
+  {
+    "id": "ipt2-rest-67",
+    "topic": "RESTful API Design Principles",
+    "question": "A product catalog rarely changes but receives heavy traffic, so the team wants to reduce server load and improve performance. Which REST constraint should be applied?",
+    "choices": [
+      "Cacheable",
+      "Code on Demand",
+      "Stateless",
+      "Client-Server"
+    ],
+    "answer": "Cacheable",
+    "explanation": "Caching reduces or eliminates some client-server interactions, improving scalability and performance. Resources must explicitly declare themselves as cacheable."
+  },
+  {
+    "id": "ipt2-rest-68",
+    "topic": "RESTful API Design Principles",
+    "question": "Which two endpoint names follow the lesson's naming best practices? (Choose two.)",
+    "choices": [
+      "/orders",
+      "/getOrders",
+      "/order-items",
+      "/create_order"
+    ],
+    "answers": [
+      "/orders",
+      "/order-items"
+    ],
+    "answer": "/orders",
+    "explanation": "Both use nouns and hyphens where needed. /getOrders and /create_order use verbs, and /create_order also uses an underscore."
+  },
+  {
+    "id": "ipt2-rest-69",
+    "topic": "RESTful API Design Principles",
+    "question": "Which HTTP method is generally used to create a resource at a client-specified location or to replace an existing resource?",
+    "choices": [
+      "PUT",
+      "GET",
+      "PATCH",
+      "HEAD"
+    ],
+    "answer": "PUT",
+    "explanation": "PUT is generally used for creating or replacing resources, while PATCH is for partial updates and POST is for creating when the server generates the ID."
+  },
+  {
+    "id": "ipt2-rest-70",
+    "topic": "RESTful API Design Principles",
+    "question": "A frontend team redesigns the entire user interface, but the server code and its interface remain unchanged. Which REST principle makes this possible?",
+    "choices": [
+      "Client-Server separation",
+      "Code on Demand",
+      "Layered System",
+      "Representation"
+    ],
+    "answer": "Client-Server separation",
+    "explanation": "Client and server can evolve independently as long as the interface between them remains unchanged."
+  },
+  {
+    "id": "ipt2-rest-71",
+    "topic": "RESTful API Design Principles",
+    "question": "Which Express line correctly returns a 404 status with an error message in JSON?",
+    "choices": [
+      "res.json(404).status({ message: 'Book not found' });",
+      "res.status(404).json({ message: 'Book not found' });",
+      "res.send.status(404)('Book not found');",
+      "res.error(404, 'Book not found').json();"
+    ],
+    "answer": "res.status(404).json({ message: 'Book not found' });",
+    "explanation": "In Express, res.status(code) sets the HTTP status and .json(payload) sends the JSON error payload."
+  },
+  {
+    "id": "ipt2-rest-72",
+    "topic": "RESTful API Design Principles",
+    "question": "Refer to the exhibit. The endpoint below is meant to create a new user. What should be improved to follow RESTful best practices?",
+    "exhibit": "app.get('/api/createUser', (req, res) => {\n  // Create a new user\n});",
+    "choices": [
+      "Use POST and a noun-based endpoint: app.post('/api/users', ...)",
+      "Change GET to DELETE and keep the same endpoint",
+      "Use PATCH with the endpoint /api/create_user",
+      "Nothing, because it already follows REST best practices"
+    ],
+    "answer": "Use POST and a noun-based endpoint: app.post('/api/users', ...)",
+    "explanation": "The endpoint uses a verb (createUser) and the wrong method (GET, which is for retrieval). Creating a resource uses POST on a noun-based endpoint like /api/users."
+  }
+]

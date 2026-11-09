@@ -1,0 +1,895 @@
+[
+  {
+    "id": "ipt2-api-1",
+    "topic": "Application Programming Interface (API)",
+    "question": "According to the lesson, what is the underlying purpose of an API, regardless of the protocol or technology involved?",
+    "choices": [
+      "To let one piece of software communicate with another",
+      "To design the graphical layout of a website",
+      "To permanently store user data",
+      "To compile source code into machine instructions"
+    ],
+    "answer": "To let one piece of software communicate with another",
+    "explanation": "APIs let software exchange data and functionality without needing a graphical user interface, unlike human-to-computer interaction."
+  },
+  {
+    "id": "ipt2-api-2",
+    "topic": "Application Programming Interface (API)",
+    "question": "Why don't software elements need a graphical user interface (GUI) to communicate with each other?",
+    "choices": [
+      "Because they exchange data and functionality through machine-readable interfaces (APIs)",
+      "Because all software is open-source",
+      "Because APIs replace the need for a server",
+      "Because software only communicates through a keyboard and mouse"
+    ],
+    "answer": "Because they exchange data and functionality through machine-readable interfaces (APIs)",
+    "explanation": "Humans need a GUI (screen, keyboard, mouse) to interact with software, but software-to-software communication happens through machine-readable APIs instead."
+  },
+  {
+    "id": "ipt2-api-3",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit. In this operating system structure, which layer do the Graphics API and Networking API sit directly above?",
+    "exhibit": "Application Software\nGraphics API | Networking API | other APIs...\nDevice Drivers\nOperating System Kernel",
+    "choices": [
+      "Device Drivers",
+      "Application Software",
+      "Operating System Kernel",
+      "Other APIs"
+    ],
+    "answer": "Device Drivers",
+    "explanation": "The structure is layered: Application Software sits on top, then the APIs, then Device Drivers, with the Operating System Kernel at the base. The APIs sit directly above the device drivers."
+  },
+  {
+    "id": "ipt2-api-4",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit. What role do the APIs play between the Application Software and the Device Drivers in this structure?",
+    "exhibit": "Application Software\nGraphics API | Networking API | other APIs...\nDevice Drivers\nOperating System Kernel",
+    "choices": [
+      "They are the 'public' part of the OS, giving applications a higher-level way to use hardware access that the kernel and device drivers provide",
+      "They replace the need for device drivers entirely",
+      "They store application data permanently",
+      "They only handle network cabling"
+    ],
+    "answer": "They are the 'public' part of the OS, giving applications a higher-level way to use hardware access that the kernel and device drivers provide",
+    "explanation": "The kernel and device drivers facilitate access to hardware, and the API software uses that access to provide a higher-level method for doing useful things."
+  },
+  {
+    "id": "ipt2-api-5",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which business-side benefit of APIs refers to enabling otherwise disconnected systems \u2014 like CRM, marketing automation, and financial services \u2014 to interact with ease?",
+    "choices": [
+      "Improves connectivity and collaboration",
+      "Increase Productivity",
+      "Save Cost",
+      "Encourages innovation"
+    ],
+    "answer": "Improves connectivity and collaboration",
+    "explanation": "APIs act as the glue that lets otherwise disconnected software solutions stick together and interact."
+  },
+  {
+    "id": "ipt2-api-6",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which business-side benefit is described as avoiding the need to build an application from the ground up when a similar solution already exists as an API?",
+    "choices": [
+      "Increase Productivity",
+      "Improves marketing",
+      "Enhances customer experience",
+      "Collects data for intelligence analytics"
+    ],
+    "answer": "Increase Productivity",
+    "explanation": "Spending valuable developer time rebuilding something already exposed as an API can negatively affect an enterprise's productivity."
+  },
+  {
+    "id": "ipt2-api-7",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which business-side benefit is illustrated by a brand using APIs to deploy AI and predictive analytics that recommend a buyer's 'next possible action'?",
+    "choices": [
+      "Enhances customer experience",
+      "Save Cost",
+      "Improves marketing",
+      "Increase Productivity"
+    ],
+    "answer": "Enhances customer experience",
+    "explanation": "APIs let developers build solutions that meet specific customer expectations, such as personalized recommendations that improve the shopping experience."
+  },
+  {
+    "id": "ipt2-api-8",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which business-side benefit does the lesson describe using the example of one team working on payments while another works on login, instead of limiting the whole team to one feature at a time?",
+    "choices": [
+      "Improves marketing",
+      "Save Cost",
+      "Encourages innovation",
+      "Enhances customer experience"
+    ],
+    "answer": "Improves marketing",
+    "explanation": "The lesson lists this under 'Improves marketing': private APIs enable more effective apportioning of internal resources, so teams can work on different features in parallel."
+  },
+  {
+    "id": "ipt2-api-9",
+    "topic": "Application Programming Interface (API)",
+    "question": "According to the lesson, how can enterprises use public APIs to gain insight into how consumers interact with their products?",
+    "choices": [
+      "By releasing APIs publicly and monitoring/analyzing how third-party developers use them",
+      "By requiring all developers to submit written reports",
+      "By disabling all APIs after release",
+      "By charging a flat annual fee regardless of usage"
+    ],
+    "answer": "By releasing APIs publicly and monitoring/analyzing how third-party developers use them",
+    "explanation": "This is the 'Collects data for intelligence analytics' benefit \u2014 an easy and quick way of mining value from data on API usage."
+  },
+  {
+    "id": "ipt2-api-10",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which web-development benefit of APIs is illustrated by companies using public/private security phases to protect confidential data from hackers?",
+    "choices": [
+      "The Modern Security",
+      "The Broad Scope",
+      "Undemanding Syntax",
+      "The Inventive Automation"
+    ],
+    "answer": "The Modern Security",
+    "explanation": "Intelligent APIs can put bars between data and security code breachers, and well-developed APIs help secure a company's confidential data."
+  },
+  {
+    "id": "ipt2-api-11",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which web-development benefit refers to APIs reducing the energy, time, and effort developers spend by letting computers handle outer functionalities automatically?",
+    "choices": [
+      "The Inventive Automation",
+      "The Quality Standards",
+      "The Creative Efficiency",
+      "The Personalization Accuracy"
+    ],
+    "answer": "The Inventive Automation",
+    "explanation": "Automation reduces the energy, time, and effort of web developers by letting computers handle outer functionalities without human intervention."
+  },
+  {
+    "id": "ipt2-api-12",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which type of API is open and available for use by any outside developer or business, and is sometimes monetized with a per-call cost?",
+    "choices": [
+      "Public API",
+      "Partner API",
+      "Internal API",
+      "Composite API"
+    ],
+    "answer": "Public API",
+    "explanation": "A public API is developed when an enterprise wants to share its applications and data broadly, typically with moderate authentication and authorization."
+  },
+  {
+    "id": "ipt2-api-13",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which type of API is available only to specifically selected and authorized outside developers, used for business-to-business activities such as sharing customer data with a partner CRM firm?",
+    "choices": [
+      "Partner API",
+      "Public API",
+      "Internal API",
+      "Composite API"
+    ],
+    "answer": "Partner API",
+    "explanation": "Partner APIs incorporate stronger authentication, authorization, and security, and partners are typically paid for their services rather than charged per API call."
+  },
+  {
+    "id": "ipt2-api-14",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which type of API is intended only for use within the enterprise, such as connecting an organization's payroll and HR systems?",
+    "choices": [
+      "Internal (private) API",
+      "Public API",
+      "Partner API",
+      "Composite API"
+    ],
+    "answer": "Internal (private) API",
+    "explanation": "Internal APIs traditionally have weak or no built-in security, since they're assumed to be protected by other internal policies \u2014 though this is changing with greater threat awareness."
+  },
+  {
+    "id": "ipt2-api-15",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which type of API combines two or more APIs to create a sequence of related or interdependent operations?",
+    "choices": [
+      "Composite API",
+      "Public API",
+      "Partner API",
+      "Internal API"
+    ],
+    "answer": "Composite API",
+    "explanation": "Composite APIs can address complex or tightly related API behaviors and can sometimes improve speed and performance over calling individual APIs separately."
+  },
+  {
+    "id": "ipt2-api-16",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which two statements about API types are true, according to the lesson? (Choose two.)",
+    "choices": [
+      "Public APIs typically involve moderate authentication and authorization",
+      "Partner APIs generally incorporate stronger authentication, authorization, and security mechanisms",
+      "Internal APIs traditionally present strong, mandatory security because they connect sensitive systems like payroll",
+      "Composite APIs are only used to connect a business with outside partners"
+    ],
+    "answers": [
+      "Public APIs typically involve moderate authentication and authorization",
+      "Partner APIs generally incorporate stronger authentication, authorization, and security mechanisms"
+    ],
+    "answer": "Public APIs typically involve moderate authentication and authorization",
+    "explanation": "Public APIs use moderate auth; partner APIs use stronger security due to the business relationship involved. Internal APIs traditionally present weak or no security (the opposite of the third option), and composite APIs are about combining multiple APIs' operations, not specifically partner connections."
+  },
+  {
+    "id": "ipt2-api-17",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which category of API 'formats' includes REST, RPC, and SOAP?",
+    "choices": [
+      "API protocols and architectures",
+      "API types (public, partner, internal, composite)",
+      "HTTP status codes",
+      "Data exchange formats like CSV and YAML"
+    ],
+    "answer": "API protocols and architectures",
+    "explanation": "REST, RPC, and SOAP are the three categories of API protocols or architectures the lesson covers, each a 'format' with its own characteristics and tradeoffs."
+  },
+  {
+    "id": "ipt2-api-18",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which API architecture is 'stateless' (storing no data or status between requests) and is commonly referred to as 'RESTful'?",
+    "choices": [
+      "REST",
+      "RPC",
+      "SOAP",
+      "HATEOAS"
+    ],
+    "answer": "REST",
+    "explanation": "REST relies on a client/server approach, is stateless, and supports caching \u2014 RESTful APIs can communicate directly or through intermediaries like gateways and load balancers."
+  },
+  {
+    "id": "ipt2-api-19",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which protocol invokes executable actions or processes (rather than mainly exchanging data or resources), and can be coded as JSON-RPC or XML-RPC?",
+    "choices": [
+      "RPC (Remote Procedural Call)",
+      "REST",
+      "SOAP",
+      "HTTP"
+    ],
+    "answer": "RPC (Remote Procedural Call)",
+    "explanation": "RPC sends multiple parameters and receives results by invoking executable actions, unlike REST which mainly exchanges resources like documents."
+  },
+  {
+    "id": "ipt2-api-20",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which protocol is a messaging standard defined by the World Wide Web Consortium, usually built on XML, with messages that may contain up to four components: envelope, header, body, and fault?",
+    "choices": [
+      "SOAP",
+      "REST",
+      "RPC",
+      "JSON-RPC"
+    ],
+    "answer": "SOAP",
+    "explanation": "SOAP (Simple Object Access Protocol) is highly structured and tightly controlled compared to REST's flexibility."
+  },
+  {
+    "id": "ipt2-api-21",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit (Table 2.1: SOAP vs REST). Which format uses low bandwidth and is described as highly scalable?",
+    "exhibit": "REST                                  | SOAP\nWorks with XML, JSON, HTTP, plain text | Works with XML by design\nLoose/flexible guidelines (architecture)| Strict, clearly-defined rules\nModest security                         | Advanced security\nWorks well with data                    | Works well with processes (actions)\nLow bandwidth, highly scalable           | More bandwidth, limited scalability",
+    "choices": [
+      "REST",
+      "SOAP",
+      "RPC",
+      "Both equally"
+    ],
+    "answer": "REST",
+    "explanation": "The table lists REST as using low bandwidth and being highly scalable, while SOAP uses more bandwidth with limited scalability."
+  },
+  {
+    "id": "ipt2-api-22",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit (Table 2.1: SOAP vs REST). Which format offers advanced security but works well mainly with processes (actions) rather than data?",
+    "exhibit": "REST                                  | SOAP\nWorks with XML, JSON, HTTP, plain text | Works with XML by design\nLoose/flexible guidelines (architecture)| Strict, clearly-defined rules\nModest security                         | Advanced security\nWorks well with data                    | Works well with processes (actions)\nLow bandwidth, highly scalable           | More bandwidth, limited scalability",
+    "choices": [
+      "SOAP",
+      "REST",
+      "RPC",
+      "Neither"
+    ],
+    "answer": "SOAP",
+    "explanation": "The table lists SOAP as having advanced security and working well with processes, while REST has modest security and works well with data."
+  },
+  {
+    "id": "ipt2-api-23",
+    "topic": "Application Programming Interface (API)",
+    "question": "According to the lesson, why are RPC-based APIs considered a poor choice for enterprise-grade APIs?",
+    "choices": [
+      "Because of their limited data type support and limited security",
+      "Because they cannot use JSON at all",
+      "Because they require a GUI to function",
+      "Because they only work with HTTP"
+    ],
+    "answer": "Because of their limited data type support and limited security",
+    "explanation": "The lesson notes RPC may still be suitable for some internal composite APIs, despite being a poor choice generally for enterprise-grade use."
+  },
+  {
+    "id": "ipt2-api-24",
+    "topic": "Application Programming Interface (API)",
+    "question": "What notable capability does the lesson mention about JSON-RPC APIs?",
+    "choices": [
+      "They can make calls without awaiting a response, supporting multiple simultaneous calls handled asynchronously",
+      "They require a SOAP envelope for every call",
+      "They can only be used for internal partner APIs",
+      "They cannot support more than one call at a time"
+    ],
+    "answer": "They can make calls without awaiting a response, supporting multiple simultaneous calls handled asynchronously",
+    "explanation": "This asynchronous, non-blocking behavior makes JSON-RPC suitable for certain internal composite APIs, even though RPC overall is a weaker fit for enterprise-grade APIs."
+  },
+  {
+    "id": "ipt2-api-25",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which two statements correctly contrast REST and SOAP, according to the lesson? (Choose two.)",
+    "choices": [
+      "REST is popular for public APIs, such as mobile applications, due to its scalability for large, active user bases",
+      "SOAP is standardized with strict rules, while REST is flexible and instead governed by architectures",
+      "SOAP primarily uses JSON by design, while REST is restricted to XML only",
+      "REST is built from remote procedure calls, while SOAP is based on resources"
+    ],
+    "answers": [
+      "REST is popular for public APIs, such as mobile applications, due to its scalability for large, active user bases",
+      "SOAP is standardized with strict rules, while REST is flexible and instead governed by architectures"
+    ],
+    "answer": "REST is popular for public APIs, such as mobile applications, due to its scalability for large, active user bases",
+    "explanation": "REST's scalability suits public/mobile APIs, and REST is flexible/architecture-governed versus SOAP's strict rules. The other two options reverse the lesson's actual facts: SOAP depends on XML by design (REST can use JSON, HTML, or plain text), and SOAP is built from remote procedure calls while REST is based on resources."
+  },
+  {
+    "id": "ipt2-api-26",
+    "topic": "Application Programming Interface (API)",
+    "question": "According to the lesson, when is SOAP typically preferred over REST?",
+    "choices": [
+      "When an enterprise requires tight security and clearly-defined rules for complex data exchanges and procedure calls",
+      "When a mobile app needs the fastest possible simple data exchange",
+      "When no authentication is needed at all",
+      "When the API will only ever be used internally with no security"
+    ],
+    "answer": "When an enterprise requires tight security and clearly-defined rules for complex data exchanges and procedure calls",
+    "explanation": "Developers frequently use SOAP for internal or partner APIs where tight security and complex data exchange matter more than raw scalability."
+  },
+  {
+    "id": "ipt2-api-27",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which API type is meant for internal business systems and is usually not exposed to the public internet?",
+    "choices": [
+      "Internal API",
+      "Public API",
+      "Partner API",
+      "Composite API"
+    ],
+    "answer": "Internal API",
+    "explanation": "An internal API is used within an organization to connect internal systems without exposing them to outside developers or clients."
+  },
+  {
+    "id": "ipt2-api-28",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which API type is designed for trusted external business partners and typically uses stronger authentication and security controls?",
+    "choices": [
+      "Partner API",
+      "Public API",
+      "Internal API",
+      "Open API"
+    ],
+    "answer": "Partner API",
+    "explanation": "Partner APIs are shared with selected business partners, so they usually require more rigorous security and authorization than public APIs."
+  },
+  {
+    "id": "ipt2-api-29",
+    "topic": "Application Programming Interface (API)",
+    "question": "What is the main purpose of rate limiting in a public API?",
+    "choices": [
+      "To prevent excessive requests and protect the service from abuse or overload",
+      "To force clients to use a graphical interface",
+      "To replace all authentication checks",
+      "To encrypt every response automatically"
+    ],
+    "answer": "To prevent excessive requests and protect the service from abuse or overload",
+    "explanation": "Rate limiting helps maintain service availability and fairness by restricting how often a client can call the API."
+  },
+  {
+    "id": "ipt2-api-30",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which architecture is usually preferred when an application needs to expose resources over HTTP in a lightweight, scalable way for mobile or web clients?",
+    "choices": [
+      "REST",
+      "SOAP",
+      "RPC",
+      "Binary protocol"
+    ],
+    "answer": "REST",
+    "explanation": "REST is commonly used for public and mobile APIs because it is lightweight, uses standard HTTP methods, and scales well."
+  },
+  {
+    "id": "ipt2-api-31",
+    "topic": "Application Programming Interface (API)",
+    "question": "What is the main reason enterprises often prefer SOAP for some integration scenarios?",
+    "choices": [
+      "Its strict standards and advanced security make it easier to enforce contracts in complex integrations",
+      "It is always faster than REST for every use case",
+      "It requires no network communication",
+      "It ignores XML and uses only plain text"
+    ],
+    "answer": "Its strict standards and advanced security make it easier to enforce contracts in complex integrations",
+    "explanation": "SOAP provides stronger standards and security features, which can be valuable in enterprise integration where rules and contracts matter."
+  },
+  {
+    "id": "ipt2-api-32",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which statement best explains why an API is considered a contract between software systems?",
+    "choices": [
+      "It defines the way one system can request data or actions from another in a predictable, standard way",
+      "It replaces the need for documentation completely",
+      "It keeps all software in a single runtime environment",
+      "It eliminates the need for network protocols"
+    ],
+    "answer": "It defines the way one system can request data or actions from another in a predictable, standard way",
+    "explanation": "An API acts as the agreed interface between systems, specifying how requests and responses are structured."
+  },
+  {
+    "id": "ipt2-api-33",
+    "topic": "Application Programming Interface (API)",
+    "question": "A ride-hailing app like Grab shows a client's location using Google Maps data. Which technology makes this communication between the two software systems possible?",
+    "choices": [
+      "An API",
+      "A graphical user interface",
+      "A device driver",
+      "A compiler"
+    ],
+    "answer": "An API",
+    "explanation": "APIs let one piece of software communicate with another and exchange data and functionality via machine-readable interfaces."
+  },
+  {
+    "id": "ipt2-api-34",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit. Which external API would the Node.js server call to determine a rider's location?",
+    "exhibit": "Grab App <---> Node.js server <---> MongoDB (database)\n                  |-- Gmail API <---> Gmail cloud\n                  |-- Google Maps API <---> Google Maps cloud",
+    "choices": [
+      "Gmail API",
+      "Google Maps API",
+      "MongoDB",
+      "Graphics API"
+    ],
+    "answer": "Google Maps API",
+    "explanation": "In the lesson's Grab architecture example, Node.js communicates with Google services through their respective APIs. Location comes from Google Maps."
+  },
+  {
+    "id": "ipt2-api-35",
+    "topic": "Application Programming Interface (API)",
+    "question": "A company wants to connect its payroll and HR systems so employee data stays synchronized. Which type of API is most suitable?",
+    "choices": [
+      "Public API",
+      "Partner API",
+      "Internal (private) API",
+      "Composite API"
+    ],
+    "answer": "Internal (private) API",
+    "explanation": "Internal APIs are intended only for use within the enterprise, such as connecting payroll and HR systems."
+  },
+  {
+    "id": "ipt2-api-36",
+    "topic": "Application Programming Interface (API)",
+    "question": "A business wants to selectively share its customer data with an authorized outside CRM firm, and no other use of the API is permitted. Which API type should it build?",
+    "choices": [
+      "Partner API",
+      "Public API",
+      "Internal API",
+      "Composite API"
+    ],
+    "answer": "Partner API",
+    "explanation": "Partner APIs are available only to specifically selected and authorized outside parties and facilitate business-to-business activities."
+  },
+  {
+    "id": "ipt2-api-37",
+    "topic": "Application Programming Interface (API)",
+    "question": "A weather startup wants any outside developer to use its data and plans to charge a fee for each API call. Which API type is this?",
+    "choices": [
+      "Internal API",
+      "Public API",
+      "Partner API",
+      "Private API"
+    ],
+    "answer": "Public API",
+    "explanation": "A public API is open to any outside developer or business and may be monetized with a per-call cost."
+  },
+  {
+    "id": "ipt2-api-38",
+    "topic": "Application Programming Interface (API)",
+    "question": "A checkout process must call an inventory API and then a payment API in a related sequence, and the team wants to wrap both into one. Which API type fits this?",
+    "choices": [
+      "Composite API",
+      "Public API",
+      "Internal API",
+      "Partner API"
+    ],
+    "answer": "Composite API",
+    "explanation": "Composite APIs combine two or more APIs to craft a sequence of related or interdependent operations."
+  },
+  {
+    "id": "ipt2-api-39",
+    "topic": "Application Programming Interface (API)",
+    "question": "A bank needs tight security and strictly defined rules for complex data exchanges with its partner firms. Which API format is the better fit?",
+    "choices": [
+      "REST",
+      "SOAP",
+      "Neither; APIs cannot be secure",
+      "A graphical user interface"
+    ],
+    "answer": "SOAP",
+    "explanation": "SOAP is used when an enterprise requires tight security and clearly defined rules, and is frequently used for internal or partner APIs."
+  },
+  {
+    "id": "ipt2-api-40",
+    "topic": "Application Programming Interface (API)",
+    "question": "A mobile app with a large, active user base needs fast exchanges of relatively simple data. Which API architecture is the best choice?",
+    "choices": [
+      "SOAP",
+      "REST",
+      "XML-RPC only",
+      "None of the above"
+    ],
+    "answer": "REST",
+    "explanation": "REST is used for fast exchanges of simple data and supports greater scalability, making it popular for public APIs such as mobile applications."
+  },
+  {
+    "id": "ipt2-api-41",
+    "topic": "Application Programming Interface (API)",
+    "question": "An internal system must make multiple simultaneous calls that are handled asynchronously, without waiting for each response. Which approach does the lesson say may be suitable?",
+    "choices": [
+      "JSON-RPC",
+      "SOAP over SMTP only",
+      "Public REST API with caching",
+      "A partner API"
+    ],
+    "answer": "JSON-RPC",
+    "explanation": "JSON-RPC can make calls without awaiting a response and supports multiple simultaneous calls handled asynchronously. This may suit some internal composite APIs."
+  },
+  {
+    "id": "ipt2-api-42",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which of the following is NOT one of the components a SOAP message may contain?",
+    "choices": [
+      "Envelope",
+      "Header",
+      "Query string",
+      "Fault"
+    ],
+    "answer": "Query string",
+    "explanation": "SOAP messages may contain up to four components: envelope, header, body, and fault (error handling)."
+  },
+  {
+    "id": "ipt2-api-43",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit. Which API protocol does this request represent?",
+    "exhibit": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"getBalance\",\n  \"params\": { \"accountId\": 101 },\n  \"id\": 1\n}",
+    "choices": [
+      "JSON-RPC",
+      "REST",
+      "SOAP",
+      "GraphQL"
+    ],
+    "answer": "JSON-RPC",
+    "explanation": "The request invokes a named procedure (method) with parameters, which is the pattern of RPC. Since it is coded in JSON, it is JSON-RPC."
+  },
+  {
+    "id": "ipt2-api-44",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit. Which API protocol is being used?",
+    "exhibit": "<soap:Envelope>\n  <soap:Header/>\n  <soap:Body>\n    <GetPrice>\n      <Item>Notebook</Item>\n    </GetPrice>\n  </soap:Body>\n</soap:Envelope>",
+    "choices": [
+      "REST",
+      "SOAP",
+      "JSON-RPC",
+      "HATEOAS"
+    ],
+    "answer": "SOAP",
+    "explanation": "The Envelope, Header, and Body elements written in XML are characteristic of a SOAP message."
+  },
+  {
+    "id": "ipt2-api-45",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit. Which API architecture does this request most likely belong to?",
+    "exhibit": "GET /api/users/5 HTTP/1.1\nHost: api.example.com\nAccept: application/json",
+    "choices": [
+      "SOAP",
+      "RPC",
+      "REST",
+      "None of the above"
+    ],
+    "answer": "REST",
+    "explanation": "The request uses an HTTP method (GET) on a resource URI (/api/users/5) and asks for a JSON representation, typical of a RESTful API."
+  },
+  {
+    "id": "ipt2-api-46",
+    "topic": "Application Programming Interface (API)",
+    "question": "A company reuses an existing exposed API instead of building the same feature from scratch, which cuts development effort. Which business benefit is this?",
+    "choices": [
+      "Save Cost",
+      "Collects data for intelligence analytics",
+      "Improves marketing",
+      "Encourages innovation"
+    ],
+    "answer": "Save Cost",
+    "explanation": "APIs significantly reduce development effort, which reduces costs."
+  },
+  {
+    "id": "ipt2-api-47",
+    "topic": "Application Programming Interface (API)",
+    "question": "A company wants to extract value from legacy data sources and add features to its current systems through a connecting layer. Which benefit does this describe?",
+    "choices": [
+      "Encourages innovation",
+      "Save Cost",
+      "Enhances customer experience",
+      "Increase Productivity"
+    ],
+    "answer": "Encourages innovation",
+    "explanation": "APIs act as a connecting layer that enables innovative, feature-rich applications and extract value from legacy data sources."
+  },
+  {
+    "id": "ipt2-api-48",
+    "topic": "Application Programming Interface (API)",
+    "question": "A company releases an API to the public and then studies how third-party developers use it to learn about customers' behavior. Which benefit is this?",
+    "choices": [
+      "Collects data for intelligence analytics",
+      "Increase Productivity",
+      "Save Cost",
+      "Improves connectivity and collaboration"
+    ],
+    "answer": "Collects data for intelligence analytics",
+    "explanation": "Releasing APIs publicly lets enterprises monitor and analyze usage to get insights into how consumers interact with their products."
+  },
+  {
+    "id": "ipt2-api-49",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which of the following is NOT listed as a business-side benefit of APIs in the lesson?",
+    "choices": [
+      "Increase Productivity",
+      "Save Cost",
+      "Encourages innovation",
+      "Eliminates the need for any database"
+    ],
+    "answer": "Eliminates the need for any database",
+    "explanation": "The lesson lists productivity, cost savings, connectivity and collaboration, innovation, customer experience, marketing, and data for analytics. APIs do not eliminate databases."
+  },
+  {
+    "id": "ipt2-api-50",
+    "topic": "Application Programming Interface (API)",
+    "question": "APIs let developers publish data automatically across various domains and share it smartly with chosen partners. Which web-development benefit is this?",
+    "choices": [
+      "The Creative Efficiency",
+      "The Modern Security",
+      "The Personalization Accuracy",
+      "The Quality Standards"
+    ],
+    "answer": "The Creative Efficiency",
+    "explanation": "The lesson says APIs can spread data and publish it automatically in various domains, letting developers share data with the partners they want."
+  },
+  {
+    "id": "ipt2-api-51",
+    "topic": "Application Programming Interface (API)",
+    "question": "APIs allow users and companies to search, read, and customize the data, functions, content, and services they are most interested in. Which web-development benefit does this describe?",
+    "choices": [
+      "The Personalization Accuracy",
+      "The Broad Scope",
+      "The Inventive Automation",
+      "Undemanding Syntax"
+    ],
+    "answer": "The Personalization Accuracy",
+    "explanation": "Fast customization boosts user interest and traffic, which is the personalization benefit described in the lesson."
+  },
+  {
+    "id": "ipt2-api-52",
+    "topic": "Application Programming Interface (API)",
+    "question": "APIs split core information and old and modern services in layers so they reach a bigger audience. Which web-development benefit is this?",
+    "choices": [
+      "The Broad Scope",
+      "The Modern Security",
+      "The Quality Standards",
+      "The Inventive Automation"
+    ],
+    "answer": "The Broad Scope",
+    "explanation": "Layered, well-developed APIs let companies expose their services to a larger audience, which can raise sales."
+  },
+  {
+    "id": "ipt2-api-53",
+    "topic": "Application Programming Interface (API)",
+    "question": "In an operating system, which part is considered the 'public' part as far as other applications are concerned?",
+    "choices": [
+      "The API",
+      "The device drivers",
+      "The kernel",
+      "The hardware"
+    ],
+    "answer": "The API",
+    "explanation": "The API is the 'public' part of the OS. The kernel and device drivers provide hardware access that the API uses to offer a higher-level method for doing useful things."
+  },
+  {
+    "id": "ipt2-api-54",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit. According to the layered structure, which layer sits directly below the Device Drivers?",
+    "exhibit": "Application Software\nGraphics API | Networking API | other APIs...\nDevice Drivers\nOperating System Kernel",
+    "choices": [
+      "Application Software",
+      "Graphics API",
+      "Operating System Kernel",
+      "Networking API"
+    ],
+    "answer": "Operating System Kernel",
+    "explanation": "The Operating System Kernel is the base layer, directly beneath the Device Drivers."
+  },
+  {
+    "id": "ipt2-api-55",
+    "topic": "Application Programming Interface (API)",
+    "question": "What does it mean that REST is 'stateless'?",
+    "choices": [
+      "The API stores no data or status between requests",
+      "The API can only be used without HTTP",
+      "The API cannot return any data",
+      "The API must store every client's session permanently"
+    ],
+    "answer": "The API stores no data or status between requests",
+    "explanation": "REST is stateless, so each request must carry what the server needs. REST also supports caching of responses."
+  },
+  {
+    "id": "ipt2-api-56",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which REST feature stores responses for slow or non-time-sensitive APIs?",
+    "choices": [
+      "Caching",
+      "Enveloping",
+      "Fault handling",
+      "Remote procedure calls"
+    ],
+    "answer": "Caching",
+    "explanation": "REST supports caching, which stores responses for slow or non-time-sensitive APIs."
+  },
+  {
+    "id": "ipt2-api-57",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which set of communication protocols can SOAP support, according to the lesson?",
+    "choices": [
+      "HTTP, SMTP, and TCP",
+      "Only HTTP",
+      "Only SMTP",
+      "Only JSON over HTTP"
+    ],
+    "answer": "HTTP, SMTP, and TCP",
+    "explanation": "SOAP supports a wide range of internet communication protocols such as HTTP, SMTP, and TCP."
+  },
+  {
+    "id": "ipt2-api-58",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which two languages can RPC use for coding, giving the names JSON-RPC and XML-RPC? (Choose two.)",
+    "choices": [
+      "JSON",
+      "XML",
+      "HTML",
+      "YAML"
+    ],
+    "answers": [
+      "JSON",
+      "XML"
+    ],
+    "answer": "JSON",
+    "explanation": "RPC can employ JSON and XML, and the resulting APIs are called JSON-RPC and XML-RPC."
+  },
+  {
+    "id": "ipt2-api-59",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which API type traditionally presents weak or no security because other internal policies are assumed to protect it?",
+    "choices": [
+      "Internal API",
+      "Public API",
+      "Partner API",
+      "SOAP API"
+    ],
+    "answer": "Internal API",
+    "explanation": "Internal APIs traditionally have weak or no authentication, though this is changing with greater threat awareness and regulatory compliance demands."
+  },
+  {
+    "id": "ipt2-api-60",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which API type usually does NOT directly monetize the API, since partners are paid for their services rather than charged per API use?",
+    "choices": [
+      "Partner API",
+      "Public API",
+      "Composite API",
+      "Open API"
+    ],
+    "answer": "Partner API",
+    "explanation": "Enterprises typically do not monetize partner APIs directly, unlike public APIs, which may charge per call."
+  },
+  {
+    "id": "ipt2-api-61",
+    "topic": "Application Programming Interface (API)",
+    "question": "Refer to the exhibit. Which format is the better match for a team that must work with plain text, JSON, and XML in a flexible way?",
+    "exhibit": "REST                                  | SOAP\nWorks with XML, JSON, HTTP, plain text | Works with XML by design\nLoose/flexible guidelines              | Strict, clearly-defined rules\nModest security                        | Advanced security\nWorks well with data                   | Works well with processes\nLow bandwidth, highly scalable         | More bandwidth, limited scalability",
+    "choices": [
+      "SOAP",
+      "REST",
+      "Both are limited to XML only",
+      "Neither"
+    ],
+    "answer": "REST",
+    "explanation": "According to the table, REST works with XML, JSON, HTTP, and plain text, while SOAP works with XML by design."
+  },
+  {
+    "id": "ipt2-api-62",
+    "topic": "Application Programming Interface (API)",
+    "question": "A startup picks a simple API format because it is easy to code and maintain, but later finds it lacks encryption that enterprise customers require. Which tradeoff does this illustrate?",
+    "choices": [
+      "Simpler formats may be easier to build but may not offer the security that an enterprise adopter requires",
+      "More complex formats are always easier to learn",
+      "Security does not affect the choice of API format",
+      "APIs cannot be changed once built"
+    ],
+    "answer": "Simpler formats may be easier to build but may not offer the security that an enterprise adopter requires",
+    "explanation": "The lesson says a simpler format may be easier to code and maintain but lacks security such as encryption, while more complex formats offer security but a higher learning curve."
+  },
+  {
+    "id": "ipt2-api-63",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which of the following is NOT a factor the lesson says organizations should consider when selecting an API format?",
+    "choices": [
+      "The complexity of the information to be exchanged",
+      "The level of security needed",
+      "The speed or performance required",
+      "The color scheme of the user interface"
+    ],
+    "answer": "The color scheme of the user interface",
+    "explanation": "The lesson lists complexity of the information, level of security, and required speed or performance as the factors."
+  },
+  {
+    "id": "ipt2-api-64",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which statement is true about both REST and SOAP?",
+    "choices": [
+      "Both are designed to connect applications and mainly use HTTP protocols and commands",
+      "Both work only with XML",
+      "Both are stateless by strict standard rules",
+      "Both are used only for internal APIs"
+    ],
+    "answer": "Both are designed to connect applications and mainly use HTTP protocols and commands",
+    "explanation": "Both formats connect applications and mainly use HTTP commands such as GET, POST, and DELETE, and both can use XML. Their rules and flexibility differ."
+  },
+  {
+    "id": "ipt2-api-65",
+    "topic": "Application Programming Interface (API)",
+    "question": "An internal system must remotely trigger an executable action such as 'calculateInvoice'. Which protocol type is mainly designed to invoke executable actions or processes?",
+    "choices": [
+      "RPC",
+      "REST",
+      "HATEOAS",
+      "OpenAPI"
+    ],
+    "answer": "RPC",
+    "explanation": "RPC APIs invoke executable actions or processes, while REST APIs mainly exchange data or resources such as documents."
+  },
+  {
+    "id": "ipt2-api-66",
+    "topic": "Application Programming Interface (API)",
+    "question": "Which are the four principal types of web APIs, based on their intended scope of use?",
+    "choices": [
+      "Public, partner, private, and composite",
+      "REST, RPC, SOAP, and GraphQL",
+      "GET, POST, PUT, and DELETE",
+      "Client, server, cache, and layer"
+    ],
+    "answer": "Public, partner, private, and composite",
+    "explanation": "The API 'type' indicates the intended scope of use. REST, RPC, and SOAP are protocols and architectures, not types."
+  },
+  {
+    "id": "ipt2-api-67",
+    "topic": "Application Programming Interface (API)",
+    "question": "Why are RPC-based APIs generally a poor choice for enterprise-grade APIs?",
+    "choices": [
+      "Limited data type support and limited security",
+      "They cannot use HTTP",
+      "They always require a GUI",
+      "They are slower than SOAP in every case"
+    ],
+    "answer": "Limited data type support and limited security",
+    "explanation": "The lesson states RPC has limited data type support and limited security, though it may still be suitable for some internal composite APIs."
+  }
+]

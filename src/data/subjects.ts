@@ -25,6 +25,8 @@ import quizPurposiveCommunication from "./quizzes/purposive-communication.json";
 import quizInformationAssuranceSecurity from "./quizzes/information-assurance-security.json";
 import quizIntegrativeProgramming2 from "./quizzes/integrative-programming-2.json";
 import quizIntegrativeProgramming2ApiTypes from "./quizzes/integrative-programming-2-api-types.json";
+import quizIntegrativeProgramming2ApiConcepts from "./quizzes/integrative-programming-2-api-concepts.json";
+import quizIntegrativeProgramming2RestfulApi from "./quizzes/integrative-programming-2-restful-api.json";
 import quizSystemsIntegrationArchitecture from "./quizzes/systems-integration-architecture.json";
 import quizScienceTechnologySociety from "./quizzes/science-technology-society.json";
 
@@ -113,6 +115,16 @@ export const quizzesSubjects: Subject[] = [
         id: "integrative-programming-2-api-types",
         name: "API Types",
         questions: quizIntegrativeProgramming2ApiTypes as Question[],
+      },
+      {
+        id: "integrative-programming-2-api-concepts",
+        name: "API Concepts",
+        questions: quizIntegrativeProgramming2ApiConcepts as Question[],
+      },
+      {
+        id: "integrative-programming-2-restful-api",
+        name: "RESTful API",
+        questions: quizIntegrativeProgramming2RestfulApi as Question[],
       },
     ],
   },
