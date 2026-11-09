@@ -81,6 +81,7 @@
     "id": "ipt2-rest-7",
     "topic": "RESTful API Design Principles",
     "question": "Refer to the exhibit. What does the 'links' array in this response let the client do?",
+    "exhibit": "GET http://api.domain.com/management/departments/10\n\n{\n  \"departmentId\": 10,\n  \"departmentName\": \"Administration\",\n  \"locationId\": 1700,\n  \"managerId\": 200,\n  \"links\": [\n    { \"href\": \"10/employees\", \"rel\": \"employees\", \"type\": \"GET\" }\n  ]\n}",
     "choices": [
       "Follow the href (10/employees) to access related employee resources, without constructing that URL itself",
       "Automatically delete the department record",
@@ -93,7 +94,7 @@
   {
     "id": "ipt2-rest-8",
     "topic": "RESTful API Design Principles",
-    "question": "Refer to the exhibit. According to the lesson, what benefit does this HATEOAS-style approach provide?",
+    "question": "Refer to the exhibit. What benefit do the links in this response provide?",
     "exhibit": "GET http://api.domain.com/management/departments/10\n\n{\n  \"departmentId\": 10,\n  \"departmentName\": \"Administration\",\n  \"locationId\": 1700,\n  \"managerId\": 200,\n  \"links\": [\n    { \"href\": \"10/employees\", \"rel\": \"employees\", \"type\": \"GET\" }\n  ]\n}",
     "choices": [
       "The application's state is guided by the hypermedia links the server provides, rather than the client controlling the state",
@@ -107,7 +108,7 @@
   {
     "id": "ipt2-rest-9",
     "topic": "RESTful API Design Principles",
-    "question": "According to the lesson, what should a resource include, when appropriate, to provide a method for retrieving related or additional data?",
+    "question": "What should a resource include, when appropriate, to provide a method for retrieving related or additional data?",
     "choices": [
       "Links (HATEOAS) to other relevant URIs",
       "A SOAP envelope",
@@ -198,7 +199,7 @@
   {
     "id": "ipt2-rest-16",
     "topic": "RESTful API Design Principles",
-    "question": "According to the lesson, what happens if an API deviates from one or two of the REST constraints?",
+    "question": "What happens if an API deviates from one or two of the REST constraints?",
     "choices": [
       "It doesn't necessarily disqualify the API from being RESTful, though it may not be 'fully RESTful'",
       "The API automatically becomes a SOAP API instead",
@@ -308,7 +309,7 @@
   {
     "id": "ipt2-rest-24",
     "topic": "RESTful API Design Principles",
-    "question": "According to the lesson, what should an API do when it encounters a network timeout?",
+    "question": "What should an API do when it encounters a network timeout?",
     "choices": [
       "Set reasonable timeout limits and give the client useful feedback, including the cause of the timeout",
       "Silently retry forever without informing the client",
