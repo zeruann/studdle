@@ -8,14 +8,8 @@ import integrativeProgramming2 from "./integrative-programming-2.json";
 import systemsIntegrationArchitecture from "./systems-integration-architecture.json";
 import scienceTechnologySociety from "./science-technology-society.json";
 
-// Finals question banks (starts with 2 questions per subject)
+// Finals question banks
 import finalsNetworking2 from "./finals/networking2.json";
-import finalsAdvancedDatabaseSystems from "./finals/advanced-database-systems.json";
-import finalsPurposiveCommunication from "./finals/purposive-communication.json";
-import finalsInformationAssuranceSecurity from "./finals/information-assurance-security.json";
-import finalsIntegrativeProgramming2 from "./finals/integrative-programming-2.json";
-import finalsSystemsIntegrationArchitecture from "./finals/systems-integration-architecture.json";
-import finalsScienceTechnologySociety from "./finals/science-technology-society.json";
 
 // Quizzes question banks
 import quizNetworking2 from "./quizzes/networking2.json";
@@ -69,36 +63,6 @@ export const finalsSubjects: Subject[] = [
     id: "networking2",
     name: "Networking 2",
     questions: finalsNetworking2 as Question[],
-  },
-  {
-    id: "advanced-database-systems",
-    name: "Advanced Database Systems",
-    questions: finalsAdvancedDatabaseSystems as Question[],
-  },
-  {
-    id: "purposive-communication",
-    name: "Purposive Communication",
-    questions: finalsPurposiveCommunication as Question[],
-  },
-  {
-    id: "information-assurance-security",
-    name: "Information Assurance and Security",
-    questions: finalsInformationAssuranceSecurity as Question[],
-  },
-  {
-    id: "integrative-programming-2",
-    name: "Integrative Programming and Technologies 2",
-    questions: finalsIntegrativeProgramming2 as Question[],
-  },
-  {
-    id: "systems-integration-architecture",
-    name: "Systems Integration Architecture",
-    questions: finalsSystemsIntegrationArchitecture as Question[],
-  },
-  {
-    id: "science-technology-society",
-    name: "Science, Technology, and Society",
-    questions: finalsScienceTechnologySociety as Question[],
   },
 ];
 

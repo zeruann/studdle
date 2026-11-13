@@ -106,27 +106,22 @@ export default function SubjectList({
             }}
           >
             {(["midterm", "finals", "quizzes"] as ExamPeriod[]).map((p) => {
-              const isDisabled = p === "finals";
               const isActive = period === p;
               return (
                 <button
                   key={p}
                   type="button"
                   role="radio"
-                  disabled={isDisabled}
                   aria-checked={isActive}
-                  onClick={() => !isDisabled && onChangePeriod(p)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold capitalize transition-all focus:outline-none focus:ring-2 active-press ${
-                    isDisabled ? "opacity-35 cursor-not-allowed" : ""
-                  }`}
+                  onClick={() => onChangePeriod(p)}
+                  className="px-3 py-1 rounded-full text-xs font-semibold capitalize transition-all focus:outline-none focus:ring-2 active-press"
                   style={{
                     backgroundColor: isActive ? "var(--accent)" : "transparent",
                     color: isActive ? "var(--accent-ink)" : "var(--ink-muted)",
                     boxShadow: isActive ? "0 2px 6px rgba(13, 148, 136, 0.2)" : "none",
                   }}
-                  title={isDisabled ? "Finals is locked" : undefined}
                 >
-                  {p} {isDisabled ? "🔒" : ""}
+                  {p}
                 </button>
               );
             })}
@@ -179,7 +174,7 @@ export default function SubjectList({
           {period === "quizzes"
             ? "Subject quizzes and quick drills designed for focused, bite-sized mastery."
             : period === "finals"
-            ? "2 questions per subject to review for finals."
+            ? "Comprehensive question bank to prepare for finals."
             : "Pick a subject to review questions at your own comfortable pace."}
         </p>
 

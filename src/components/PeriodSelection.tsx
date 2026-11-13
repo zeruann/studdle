@@ -16,7 +16,7 @@ export default function PeriodSelection({
   finalsSubjects,
   quizzesSubjects,
   midtermProgress,
-  finalsProgress: _finalsProgress,
+  finalsProgress,
   quizzesProgress,
   onSelectPeriod,
 }: PeriodSelectionProps) {
@@ -32,6 +32,9 @@ export default function PeriodSelection({
     (sum, s) => sum + s.questions.length,
     0
   );
+  const finalsAttempted = finalsSubjects.filter(
+    (s) => finalsProgress[s.id]?.lastScorePercent != null
+  ).length;
 
   const quizzesTotalQuestions = quizzesSubjects.reduce(
     (sum, s) => sum + s.questions.length,
@@ -224,19 +227,30 @@ export default function PeriodSelection({
           </div>
         </button>
 
-        {/* Finals Card (Disabled) */}
-        <div
-          aria-disabled="true"
-          className="w-full text-left p-6 rounded-2xl border-2 flex flex-col justify-between opacity-50 cursor-not-allowed select-none"
+        {/* Finals Card (Active) */}
+        <button
+          type="button"
+          onClick={() => onSelectPeriod("finals")}
+          className="w-full text-left p-6 rounded-2xl border-2 transition-all flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-[var(--accent)] active-press shadow-sm hover:shadow-lg"
           style={{
             backgroundColor: "var(--surface)",
             borderColor: "var(--border)",
             color: "var(--ink)",
           }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = "var(--accent)";
+            e.currentTarget.style.backgroundColor = "var(--surface-hover)";
+            e.currentTarget.style.transform = "translateY(-2px)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = "var(--border)";
+            e.currentTarget.style.backgroundColor = "var(--surface)";
+            e.currentTarget.style.transform = "translateY(0)";
+          }}
         >
           <div>
             <div className="flex items-center justify-between gap-2 mb-4">
-              <span className="text-3xl p-2.5 rounded-xl opacity-60" style={{ backgroundColor: "var(--surface-hover)" }} aria-hidden="true">
+              <span className="text-3xl p-2.5 rounded-xl" style={{ backgroundColor: "var(--surface-hover)" }} aria-hidden="true">
                 🎓
               </span>
               <span
@@ -244,10 +258,10 @@ export default function PeriodSelection({
                 style={{
                   backgroundColor: "var(--surface-hover)",
                   borderColor: "var(--border)",
-                  color: "var(--ink-faint)",
+                  color: "var(--ink-muted)",
                 }}
               >
-                Locked 🔒
+                Comprehensive
               </span>
             </div>
 
@@ -255,7 +269,7 @@ export default function PeriodSelection({
               Finals Review
             </h2>
             <p className="text-sm text-[var(--ink-muted)] leading-relaxed mb-6">
-              Coming later in the semester. Review your midterms and quizzes first!
+              Comprehensive final exam question banks and practice exams.
             </p>
           </div>
 
@@ -265,22 +279,32 @@ export default function PeriodSelection({
               <span>{finalsTotalQuestions} questions</span>
             </div>
 
-            <div className="text-xs text-[var(--ink-faint)] mb-3 font-medium">
-              Available when finals approach
-            </div>
+            {finalsAttempted > 0 ? (
+              <div className="text-xs font-bold mb-3 flex items-center gap-1.5" style={{ color: "var(--accent)" }}>
+                <span>✓</span>
+                <span>{finalsAttempted} of {finalsSubjects.length} attempted</span>
+              </div>
+            ) : (
+              <div className="text-xs text-[var(--ink-faint)] mb-3 font-medium">
+                Not yet attempted
+              </div>
+            )}
 
             <div
-              className="w-full py-2.5 px-4 rounded-xl text-center font-bold text-sm border opacity-60"
+              className="w-full py-2.5 px-4 rounded-xl text-center font-bold text-sm transition-all flex items-center justify-center gap-2 border"
               style={{
                 backgroundColor: "var(--surface-hover)",
                 borderColor: "var(--border)",
-                color: "var(--ink-faint)",
+                color: "var(--ink)",
               }}
             >
-              Locked for now
+              <span>Explore Finals</span>
+              <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                →
+              </span>
             </div>
           </div>
-        </div>
+        </button>
       </div>
     </div>
   );

@@ -95,8 +95,7 @@ export default function App() {
 
   const profile = PROFILES_ENABLED ? activeProfile : GUEST_PROFILE;
 
-  const effectivePeriod: ExamPeriod =
-    selectedPeriod === "finals" ? "midterm" : selectedPeriod;
+  const effectivePeriod: ExamPeriod = selectedPeriod;
 
   // Track progress separately for midterm, finals, and quizzes
   const { progress, recordAttempt } = useProgress(profile, effectivePeriod);
@@ -122,7 +121,11 @@ export default function App() {
     questionLimit === "all" ? null : Number(questionLimit);
 
   const activeSubjects =
-    effectivePeriod === "quizzes" ? quizzesSubjects : midtermSubjects;
+    effectivePeriod === "quizzes"
+      ? quizzesSubjects
+      : effectivePeriod === "finals"
+      ? finalsSubjects
+      : midtermSubjects;
 
   if (!profile) {
     return (
@@ -254,7 +257,6 @@ export default function App() {
           finalsProgress={finalsProgress}
           quizzesProgress={quizzesProgress}
           onSelectPeriod={(period) => {
-            if (period === "finals") return;
             setSelectedPeriod(period);
             setView({ screen: "list" });
           }}
@@ -270,7 +272,6 @@ export default function App() {
           onReviewMissed={handleStartReviewMissed}
           onBackToPeriod={() => setView({ screen: "period" })}
           onChangePeriod={(p) => {
-            if (p === "finals") return;
             setSelectedPeriod(p);
           }}
         />
