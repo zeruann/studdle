@@ -2,7 +2,7 @@
   {
     "id": "ipt2-api-1",
     "topic": "Application Programming Interface (API)",
-    "question": "According to the lesson, what is the underlying purpose of an API, regardless of the protocol or technology involved?",
+    "question": "What is the underlying purpose of an API, regardless of the protocol or technology involved?",
     "choices": [
       "To let one piece of software communicate with another",
       "To design the graphical layout of a website",
@@ -108,7 +108,7 @@
   {
     "id": "ipt2-api-9",
     "topic": "Application Programming Interface (API)",
-    "question": "According to the lesson, how can enterprises use public APIs to gain insight into how consumers interact with their products?",
+    "question": "How can enterprises use public APIs to gain insight into how consumers interact with their products?",
     "choices": [
       "By releasing APIs publicly and monitoring/analyzing how third-party developers use them",
       "By requiring all developers to submit written reports",
@@ -199,7 +199,7 @@
   {
     "id": "ipt2-api-16",
     "topic": "Application Programming Interface (API)",
-    "question": "Which two statements about API types are true, according to the lesson? (Choose two.)",
+    "question": "Which two statements about API types are true? (Choose two.)",
     "choices": [
       "Public APIs typically involve moderate authentication and authorization",
       "Partner APIs generally incorporate stronger authentication, authorization, and security mechanisms",
@@ -296,7 +296,7 @@
   {
     "id": "ipt2-api-23",
     "topic": "Application Programming Interface (API)",
-    "question": "According to the lesson, why are RPC-based APIs considered a poor choice for enterprise-grade APIs?",
+    "question": "Why are RPC-based APIs considered a poor choice for enterprise-grade APIs?",
     "choices": [
       "Because of their limited data type support and limited security",
       "Because they cannot use JSON at all",
@@ -322,7 +322,7 @@
   {
     "id": "ipt2-api-25",
     "topic": "Application Programming Interface (API)",
-    "question": "Which two statements correctly contrast REST and SOAP, according to the lesson? (Choose two.)",
+    "question": "Which two statements correctly contrast REST and SOAP? (Choose two.)",
     "choices": [
       "REST is popular for public APIs, such as mobile applications, due to its scalability for large, active user bases",
       "SOAP is standardized with strict rules, while REST is flexible and instead governed by architectures",
@@ -339,7 +339,7 @@
   {
     "id": "ipt2-api-26",
     "topic": "Application Programming Interface (API)",
-    "question": "According to the lesson, when is SOAP typically preferred over REST?",
+    "question": "When is SOAP typically preferred over REST?",
     "choices": [
       "When an enterprise requires tight security and clearly-defined rules for complex data exchanges and procedure calls",
       "When a mobile app needs the fastest possible simple data exchange",
@@ -747,7 +747,7 @@
   {
     "id": "ipt2-api-57",
     "topic": "Application Programming Interface (API)",
-    "question": "Which set of communication protocols can SOAP support, according to the lesson?",
+    "question": "Which set of communication protocols can SOAP support?",
     "choices": [
       "HTTP, SMTP, and TCP",
       "Only HTTP",

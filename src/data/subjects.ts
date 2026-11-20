@@ -21,6 +21,7 @@ import quizIntegrativeProgramming2 from "./quizzes/integrative-programming-2.jso
 import quizIntegrativeProgramming2ApiTypes from "./quizzes/integrative-programming-2-api-types.json";
 import quizIntegrativeProgramming2ApiConcepts from "./quizzes/integrative-programming-2-api-concepts.json";
 import quizIntegrativeProgramming2RestfulApi from "./quizzes/integrative-programming-2-restful-api.json";
+import quizIntegrativeProgramming2NoSQL from "./quizzes/integrative-programming-2-nosql.json";
 import quizSystemsIntegrationArchitecture from "./quizzes/systems-integration-architecture.json";
 import quizScienceTechnologySociety from "./quizzes/science-technology-society.json";
 
@@ -63,6 +64,28 @@ export const finalsSubjects: Subject[] = [
     id: "networking2",
     name: "Networking 2",
     questions: finalsNetworking2 as Question[],
+    subQuizzes: [
+      {
+        id: "networking2-final-full",
+        name: "Full Final Exam (All Questions)",
+        questions: finalsNetworking2 as Question[],
+      },
+      {
+        id: "networking2-final-50",
+        name: "50 Items Practice Exam",
+        questions: (finalsNetworking2 as Question[]).slice(0, 50),
+      },
+      {
+        id: "networking2-final-60",
+        name: "60 Items Practice Exam",
+        questions: (finalsNetworking2 as Question[]).slice(0, 60),
+      },
+      {
+        id: "networking2-final-70",
+        name: "70 Items Practice Exam",
+        questions: (finalsNetworking2 as Question[]).slice(0, 70),
+      },
+    ],
   },
 ];
 
@@ -73,6 +96,9 @@ export const quizzesSubjects: Subject[] = [
     questions: [
       ...(quizIntegrativeProgramming2 as Question[]),
       ...(quizIntegrativeProgramming2ApiTypes as Question[]),
+      ...(quizIntegrativeProgramming2ApiConcepts as Question[]),
+      ...(quizIntegrativeProgramming2RestfulApi as Question[]),
+      ...(quizIntegrativeProgramming2NoSQL as Question[]),
     ],
     subQuizzes: [
       {
@@ -89,6 +115,11 @@ export const quizzesSubjects: Subject[] = [
         id: "integrative-programming-2-restful-api",
         name: "RESTful API",
         questions: quizIntegrativeProgramming2RestfulApi as Question[],
+      },
+      {
+        id: "integrative-programming-2-nosql",
+        name: "Module 4: Non-Relational Database (NoSQL)",
+        questions: quizIntegrativeProgramming2NoSQL as Question[],
       },
     ],
   },

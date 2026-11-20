@@ -920,7 +920,8 @@
       "R2(config)# ip route 172.16.3.0 255.255.255.0 172.16.2.254"
     ],
     "answer": "R2(config)# ip route 172.16.2.0 255.255.255.0 172.16.3.1",
-    "explanation": "Topic 15.2.1: The syntax is 'ip route destination-network mask next-hop'. The network for PC B is 172.16.2.0 255.255.255.0 and the next hop from R2 is R1's serial interface 172.16.3.1."
+    "explanation": "Topic 15.2.1: The syntax is 'ip route destination-network mask next-hop'. The network for PC B is 172.16.2.0 255.255.255.0 and the next hop from R2 is R1's serial interface 172.16.3.1.",
+    "image": "/exhibits/finals/img_25.jpg"
   },
   {
     "id": "fin-net2-65",
@@ -1696,7 +1697,7 @@
     ],
     "answer": "ipv6 route ::/0 serial 0/1/1",
     "explanation": "Topic 15.3.1: An IPv6 default route is ::/0, and router HQ connects to the Internet via exit interface Serial 0/1/1.",
-    "image": "/exhibits/finals/img_41.jpg"
+    "image": "/exhibits/finals/img_42.jpg"
   },
   {
     "id": "fin-net2-119",
@@ -1896,7 +1897,7 @@
     ],
     "answer": "The encapsulation is misconfigured on a subinterface.",
     "explanation": "Topic 4.2.4: The subinterface has typos in encapsulation ('dot10 2' instead of 'dot1q 20'), preventing inter-VLAN routing for VLAN 20.",
-    "image": "/exhibits/finals/img_42.jpg"
+    "image": "/exhibits/finals/img_43.jpg"
   },
   {
     "id": "fin-net2-125",
@@ -1937,7 +1938,7 @@
     ],
     "answer": "stateful",
     "explanation": "Topic 8.3.5: The command 'ipv6 nd managed-config-flag' sets the M flag to 1, telling clients to use stateful DHCPv6 for their IPv6 address assignment.",
-    "image": "/exhibits/finals/img_43.jpg"
+    "image": "/exhibits/finals/img_44.png"
   },
   {
     "id": "fin-net2-128",

@@ -194,11 +194,19 @@ export default function QuizSetup({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 pt-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
               {[
                 { value: "all", label: `All (${subject.questions.length})`, desc: "Full exam" },
-                { value: "33", label: "33 items", desc: "Exam chunk" },
-                { value: "35", label: "35 items", desc: "Sprint drill" },
+                ...(subject.questions.length >= 70
+                  ? [
+                      { value: "50", label: "50 items", desc: "Exam chunk" },
+                      { value: "60", label: "60 items", desc: "Exam chunk" },
+                      { value: "70", label: "70 items", desc: "Exam chunk" },
+                    ]
+                  : [
+                      { value: "33", label: "33 items", desc: "Exam chunk" },
+                      { value: "35", label: "35 items", desc: "Sprint drill" },
+                    ]),
               ].map((opt) => {
                 const isSelected = questionLimit === opt.value;
                 return (
