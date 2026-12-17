@@ -3,6 +3,7 @@ import { midtermSubjects, finalsSubjects, quizzesSubjects } from "./data/subject
 import type { Subject, ExamPeriod, QuizResultItem } from "./types/quiz";
 import { useProgress } from "./hooks/useProgress";
 import { useProfiles } from "./hooks/useProfiles";
+import { useTerms, DEFAULT_TERM } from "./hooks/useTerms";
 import { usePersistedBoolean } from "./hooks/usePersistedBoolean";
 import { usePersistedString } from "./hooks/usePersistedString";
 import PeriodSelection from "./components/PeriodSelection";
@@ -18,6 +19,7 @@ import Quiz from "./components/Quiz";
 import Results from "./components/Results";
 import ProfileGate from "./components/ProfileGate";
 import ProfileSwitcher from "./components/ProfileSwitcher";
+import LoginPage from "./components/LoginPage";
 
 type ViewState =
   | { screen: "period" }
@@ -92,8 +94,14 @@ export default function App() {
 
   const { profiles, activeProfile, selectProfile, switchToGate, deleteProfile } =
     useProfiles();
+  const { activeTermId, selectTerm, addTerm, removeTerm } = useTerms();
 
   const profile = PROFILES_ENABLED ? activeProfile : GUEST_PROFILE;
+
+  const isDefaultTerm = activeTermId === DEFAULT_TERM.id;
+  const termMidtermSubjects = isDefaultTerm ? midtermSubjects : [];
+  const termFinalsSubjects = isDefaultTerm ? finalsSubjects : [];
+  const termQuizzesSubjects = isDefaultTerm ? quizzesSubjects : [];
 
   const effectivePeriod: ExamPeriod = selectedPeriod;
 
@@ -116,16 +124,25 @@ export default function App() {
     false
   );
   const [theme, setTheme] = usePersistedString("exam-review-theme", "dark");
+  const [loggedInUser, setLoggedInUser] = usePersistedString("exam-review-auth", "");
   const activeTheme: Theme = theme === "light" ? "light" : "dark";
   const questionLimitNumber =
     questionLimit === "all" ? null : Number(questionLimit);
 
   const activeSubjects =
     effectivePeriod === "quizzes"
-      ? quizzesSubjects
+      ? termQuizzesSubjects
       : effectivePeriod === "finals"
-      ? finalsSubjects
-      : midtermSubjects;
+      ? termFinalsSubjects
+      : termMidtermSubjects;
+
+  if (!loggedInUser) {
+    return (
+      <div style={THEME_VARS[activeTheme]} className="min-h-screen bg-[var(--bg)]">
+        <LoginPage onLoginSuccess={setLoggedInUser} />
+      </div>
+    );
+  }
 
   if (!profile) {
     return (
@@ -216,15 +233,32 @@ export default function App() {
           </div>
         )}
 
-        <div
-          role="radiogroup"
-          aria-label="Color theme"
-          className="inline-flex rounded-full border p-1 gap-1 ml-auto shadow-sm"
-          style={{
-            borderColor: "var(--border)",
-            backgroundColor: "var(--surface)",
-          }}
-        >
+        <div className="flex items-center gap-2 ml-auto">
+          <button
+            type="button"
+            onClick={() => {
+              setLoggedInUser("");
+              setView({ screen: "period" });
+            }}
+            className="px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer hover:border-[var(--accent)]"
+            style={{
+              borderColor: "var(--border)",
+              backgroundColor: "var(--surface)",
+              color: "var(--ink-muted)",
+            }}
+          >
+            Sign out
+          </button>
+
+          <div
+            role="radiogroup"
+            aria-label="Color theme"
+            className="inline-flex rounded-full border p-1 gap-1 shadow-sm"
+            style={{
+              borderColor: "var(--border)",
+              backgroundColor: "var(--surface)",
+            }}
+          >
           {(["light", "dark"] as Theme[]).map((t) => (
             <button
               key={t}
@@ -245,14 +279,21 @@ export default function App() {
               <span>{t}</span>
             </button>
           ))}
+          </div>
         </div>
       </header>
 
       {view.screen === "period" && (
         <PeriodSelection
-          midtermSubjects={midtermSubjects}
-          finalsSubjects={finalsSubjects}
-          quizzesSubjects={quizzesSubjects}
+          terms={[DEFAULT_TERM]}
+          activeTerm={DEFAULT_TERM}
+          canManageTerms={false}
+          onSelectTerm={selectTerm}
+          onAddTerm={addTerm}
+          onRemoveTerm={removeTerm}
+          midtermSubjects={termMidtermSubjects}
+          finalsSubjects={termFinalsSubjects}
+          quizzesSubjects={termQuizzesSubjects}
           midtermProgress={midtermProgress}
           finalsProgress={finalsProgress}
           quizzesProgress={quizzesProgress}
