@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'Exam Review',
-        short_name: 'ExamReview',
+        name: 'Studdle',
+        short_name: 'Studdle',
         description: 'Offline multiple-choice exam reviewer',
         theme_color: '#0f172a',
         background_color: '#0f172a',
