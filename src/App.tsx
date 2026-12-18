@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { midtermSubjects, finalsSubjects, quizzesSubjects } from "./data/subjects";
 import type { Subject, ExamPeriod, QuizResultItem } from "./types/quiz";
 import { useProgress } from "./hooks/useProgress";
@@ -21,6 +21,7 @@ import ProfileGate from "./components/ProfileGate";
 import ProfileSwitcher from "./components/ProfileSwitcher";
 import LandingPage from "./components/LandingPage";
 import LoginPage from "./components/LoginPage";
+import PageLoader from "./components/PageLoader";
 
 type ViewState =
   | { screen: "period" }
@@ -138,9 +139,28 @@ export default function App() {
       ? termFinalsSubjects
       : termMidtermSubjects;
 
+  const pageKey = !loggedInUser
+    ? showLogin
+      ? "login"
+      : "landing"
+    : `${view.screen}-${"subject" in view ? view.subject.id : ""}-${
+        "parentSubject" in view && view.parentSubject
+          ? view.parentSubject.id
+          : ""
+      }`;
+
+  const [loadedPageKey, setLoadedPageKey] = useState<string | null>(null);
+  const pageLoading = loadedPageKey !== pageKey;
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoadedPageKey(pageKey), 550);
+    return () => window.clearTimeout(timer);
+  }, [pageKey]);
+
   if (!loggedInUser) {
     return (
       <div style={THEME_VARS[activeTheme]} className="min-h-screen bg-[var(--bg)]">
+        <PageLoader visible={pageLoading} />
         {showLogin ? (
           <LoginPage onLoginSuccess={setLoggedInUser} />
         ) : (
@@ -219,6 +239,8 @@ export default function App() {
         color: "var(--ink)",
       }}
     >
+      <PageLoader visible={pageLoading} />
+
       <header className="max-w-2xl mx-auto mb-6 flex justify-between items-center gap-3">
         {PROFILES_ENABLED ? (
           <ProfileSwitcher activeProfile={profile} onSwitch={switchToGate} />
