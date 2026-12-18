@@ -19,6 +19,7 @@ import Quiz from "./components/Quiz";
 import Results from "./components/Results";
 import ProfileGate from "./components/ProfileGate";
 import ProfileSwitcher from "./components/ProfileSwitcher";
+import LandingPage from "./components/LandingPage";
 import LoginPage from "./components/LoginPage";
 
 type ViewState =
@@ -125,6 +126,7 @@ export default function App() {
   );
   const [theme, setTheme] = usePersistedString("exam-review-theme", "dark");
   const [loggedInUser, setLoggedInUser] = usePersistedString("exam-review-auth", "");
+  const [showLogin, setShowLogin] = useState(false);
   const activeTheme: Theme = theme === "light" ? "light" : "dark";
   const questionLimitNumber =
     questionLimit === "all" ? null : Number(questionLimit);
@@ -139,7 +141,11 @@ export default function App() {
   if (!loggedInUser) {
     return (
       <div style={THEME_VARS[activeTheme]} className="min-h-screen bg-[var(--bg)]">
-        <LoginPage onLoginSuccess={setLoggedInUser} />
+        {showLogin ? (
+          <LoginPage onLoginSuccess={setLoggedInUser} />
+        ) : (
+          <LandingPage onContinueToLogin={() => setShowLogin(true)} />
+        )}
       </div>
     );
   }
