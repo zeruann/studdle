@@ -153,6 +153,7 @@ export default function App() {
   const pageLoading = loadedPageKey !== pageKey;
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     const timer = window.setTimeout(() => setLoadedPageKey(pageKey), 550);
     return () => window.clearTimeout(timer);
   }, [pageKey]);

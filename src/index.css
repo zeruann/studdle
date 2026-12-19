@@ -108,6 +108,8 @@ body {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  /* Appear instantly so the next page never flashes before the overlay */
+  transition: none;
 }
 
 .page-loader-spinner {
