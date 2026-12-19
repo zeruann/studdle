@@ -1,32 +1,71 @@
-# React + TypeScript + Vite
+<p align="center">
+  <img src="public/favicon.svg" alt="Studdle logo" width="80" height="80" />
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<h1 align="center">Studdle</h1>
 
-Currently, two official plugins are available:
+<p align="center">
+  A focused exam reviewer for quizzes, midterms, and finals.
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## About
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Studdle is an offline-ready multiple-choice reviewer built for students. It organizes question banks by term and subject, supports topic filtering, and explains every answer so review sessions turn into actual learning.
 
-## Expanding the Oxlint configuration
+## Features
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- **Organized by term** — separate banks for Quizzes, Midterm, and Finals.
+- **Subject and topic filters** — jump straight to the topics you need to review.
+- **Instant explanations** — see why an answer is right or wrong.
+- **Progress tracking** — scores and missed questions are saved locally.
+- **Review missed questions** — retry only the items you got wrong.
+- **Quiz options** — shuffle questions, set a question limit, and enable a timer.
+- **Light and dark themes** — switch anytime.
+- **Offline ready** — installable as a PWA for review anywhere.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Tech Stack
+
+- [React](https://react.dev) 19
+- [TypeScript](https://www.typescriptlang.org)
+- [Vite](https://vite.dev)
+- [Tailwind CSS](https://tailwindcss.com) 4
+- [vite-plugin-pwa](https://vite-pwa-org.netlify.app)
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the local URL printed by Vite (usually `http://localhost:5173`).
+
+### Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run Oxlint |
+
+## Project Structure
+
+```
+src/
+├── components/   # Pages and UI components
+├── data/         # Subject and question banks
+├── hooks/        # Progress, profiles, and persisted state
+├── types/        # Shared TypeScript types
+└── utils/        # Helpers such as sound effects
+```
+
+## Notes
+
+- Progress is stored in the browser's local storage; nothing is sent to a server.
+- Authentication is currently local and hardcoded in `src/components/LoginPage.tsx` for demo purposes.
